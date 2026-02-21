@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Biosimilar Paradox | Projects</title>
+  <meta name="description" content="Examining the structural, economic, and behavioral friction points that determine biosimilar integration." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== THEME VARIABLES ===== */
+    :root {
+      --font-serif: "Playfair Display", serif;
+      --font-sans: "Source Sans 3", sans-serif;
+
+      --col-teal-dark: #0F3D3E;
+      --col-teal-med: #134740;
+      --col-gold: #D7A75F;
+      --col-gold-dark: #B18132;
+      --col-text-main: #1F2726;
+      --col-text-muted: #4A5553;
+      
+      --shadow-soft: 0 14px 30px rgba(0, 0, 0, 0.08);
+      --radius-card: 16px;
+    }
+
+    /* ===== BASE SETTINGS ===== */
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    
+    body {
+      font-family: var(--font-sans);
+      color: var(--col-text-main);
+      line-height: 1.7;
+      font-size: 17px;
+      background: linear-gradient(120deg, #f3faf6 0%, #fff6ec 30%, #e2efe9 65%, #f6f1eb 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 38s ease-in-out infinite;
+    }
+
+    @keyframes gradientShift { 
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    a { text-decoration: none; color: inherit; transition: color 0.2s; }
+    a:hover { color: var(--col-teal-med); }
+
+    /* ===== AURORA RIBBON BG ===== */
+    .mm-ribbon-bg { position: fixed; inset: -20%; pointer-events: none; z-index: -3; overflow: hidden; }
+    .mm-ribbon {
+      position: absolute; height: 140vh; width: 0; top: -22vh; right: -35vw;
+      transform: rotate(12deg); transform-origin: top right; opacity: 0.55;
+      box-shadow: -120px 0 80px 40px rgba(255, 255, 255, 0.9), -50px 0 55px 28px rgba(23, 110, 104, 0.70), 0 0 55px 28px rgba(210, 162, 90, 0.65), 60px 0 55px 28px rgba(7, 34, 32, 0.72), 135px 0 80px 40px rgba(255, 255, 255, 0.85);
+      animation: mmRibbonSlide linear infinite;
+    }
+    @keyframes mmRibbonSlide { from { right: -40vw; } to { right: 125vw; } }
+    .r1 { animation-duration: 48s; animation-delay: -0s; }
+    .r2 { animation-duration: 52s; animation-delay: -5s; }
+    .r3 { animation-duration: 44s; animation-delay: -10s; }
+
+    /* ===== MAIN LAYOUT CONTAINER ===== */
+    .mm-shell { max-width: 1400px; margin: 0 auto; padding: 1.4rem 2rem 5rem; }
+
+    /* ===== HEADER ===== */
+    .mm-header { display: flex; align-items: center; justify-content: space-between; padding-top: 0.3rem; padding-bottom: 2rem; }
+    .mm-brand { font-family: var(--font-serif); font-size: 1.2rem; letter-spacing: 0.16em; text-transform: uppercase; color: #0b2e30; }
+    .mm-nav { display: flex; flex-wrap: wrap; gap: 0.7rem; font-size: 0.88rem; }
+    .mm-nav a { padding: 0.35rem 0.85rem; border-radius: 999px; color: #435452; font-weight: 500;}
+    .mm-nav a:hover { background: rgba(15, 61, 62, 0.08); color: #0b2e30; }
+    .mm-nav a.active { background: rgba(15, 61, 62, 0.12); color: #0b2e30; box-shadow: 0 6px 14px rgba(0,0,0,0.12); font-weight: 600;}
+
+    /* ===== EDITORIAL LAYOUT ===== */
+    article.editorial-wrapper {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4rem 3rem;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+      backdrop-filter: blur(10px);
+    }
+
+    header.article-head {
+      max-width: 850px;
+      margin: 0 auto 3rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(15, 61, 62, 0.1);
+      padding-bottom: 2.5rem;
+    }
+    
+    .centered-block { max-width: 850px; margin: 0 auto 5rem; }
+
+    /* Side-by-Side Grid */
+    .editorial-section {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start; margin-bottom: 6rem;
+    }
+    .editorial-section.reverse { grid-template-columns: 1.2fr 1fr; }
+    .editorial-section.reverse .editorial-text { order: 2; }
+    .editorial-section.reverse .editorial-diagram { order: 1; }
+
+    .editorial-text { display: flex; flex-direction: column; justify-content: flex-start; }
+
+    /* ===== TYPOGRAPHY ===== */
+    .kicker { font-size: 0.85rem; font-weight: 700; color: var(--col-gold-dark); letter-spacing: 0.2em; text-transform: uppercase; display: block; margin-bottom: 0.8rem; }
+    h1 { font-family: var(--font-serif); font-size: 2.8rem; line-height: 1.15; color: var(--col-teal-dark); margin: 0 0 1rem; }
+    .subtitle { font-size: 1.2rem; color: var(--col-text-muted); font-weight: 400; line-height: 1.6; }
+    h2 { font-family: var(--font-serif); color: var(--col-teal-dark); font-size: 2rem; margin-top: 0; margin-bottom: 1.2rem; line-height: 1.2;}
+    p { margin-bottom: 1.5rem; text-align: justify; hyphens: auto; font-size: 1.05rem; color: rgba(16, 44, 43, 0.92);}
+
+    .dropcap::first-letter { float: left; font-family: var(--font-serif); font-size: 4.2rem; line-height: 0.85; font-weight: 700; margin-right: 12px; margin-top: 6px; color: var(--col-teal-dark); }
+    
+    .pullquote { margin: 2.5rem 0; padding: 2rem; background: linear-gradient(135deg, rgba(231, 242, 237, 0.6), rgba(255, 248, 241, 0.6)); border-left: 4px solid var(--col-gold-dark); border-radius: 8px; }
+    .pullquote p { font-family: var(--font-serif); font-size: 1.4rem; font-style: italic; color: var(--col-teal-dark); margin: 0; text-align: left; line-height: 1.4; }
+    .pullquote span { display: block; margin-top: 12px; font-size: 0.85rem; font-family: var(--font-sans); color: var(--col-gold-dark); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700;}
+
+    /* ===== DIAGRAM STYLING ===== */
+    .diagram-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 61, 62, 0.15);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      width: 100%;
+      margin-bottom: 2rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .diagram-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+    
+    .diagram-header { background: rgba(231, 242, 237, 0.4); padding: 15px 25px; border-bottom: 1px solid rgba(15, 61, 62, 0.1); display: flex; align-items: baseline; gap: 12px; }
+    .diagram-badge { font-size: 0.75rem; font-weight: 700; color: var(--col-gold-dark); text-transform: uppercase; letter-spacing: 0.15em; }
+    .diagram-title { font-family: var(--font-serif); font-weight: 600; font-size: 1.15rem; color: var(--col-teal-dark); margin: 0; }
+    .diagram-content { padding: 30px; background: white; }
+    .caption { padding: 15px 30px; font-size: 0.95rem; color: var(--col-text-muted); background: #fafafa; border-top: 1px solid #eee; text-align: left;}
+    
+    svg { width: 100%; height: auto; display: block; }
+    svg text { font-family: var(--font-sans) !important; pointer-events: none; }
+    
+    /* ===== RESPONSIVE COLLAPSE ===== */
+    @media (max-width: 1024px) { .editorial-section { gap: 2.5rem; } }
+    @media (max-width: 850px) {
+      article.editorial-wrapper { padding: 3rem 1.5rem; }
+      .editorial-section { grid-template-columns: 1fr; gap: 2rem; margin-bottom: 4rem; }
+      .editorial-section.reverse { grid-template-columns: 1fr; }
+      .editorial-section.reverse .editorial-text { order: 1; }
+      .editorial-section.reverse .editorial-diagram { order: 2; }
+      h1 { font-size: 2.4rem; } h2 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="mm-ribbon-bg">
+    <div class="mm-ribbon r1"></div>
+    <div class="mm-ribbon r2"></div>
+    <div class="mm-ribbon r3"></div>
+  </div>
+
+  <div class="mm-shell">
+    
+    <header class="mm-header">
+      <div class="mm-brand">Mayuri Methuku</div>
+      <nav class="mm-nav">
+        <a href="../index.html">Home</a>
+        <a href="../experience.html">Experience</a>
+        <a href="index.html" class="active">Projects</a>
+        <a href="../cv.html">CV</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <article class="editorial-wrapper">
+      
+      <header class="article-head">
+        <span class="kicker">Market Dynamics · Health Policy · Biosimilars</span>
+        <h1>The Biosimilar Paradox</h1>
+        <div class="subtitle">
+          Why clinical parity doesn't guarantee market access: Examining the structural, economic, and behavioral friction points that determine biosimilar integration.
+        </div>
+      </header>
+
+      <div class="centered-block">
+        <p class="dropcap">
+          The emergence of biosimilars was hailed as a pivotal innovation in healthcare—a mechanism to mitigate soaring biologic costs and radically expand patient access to life-saving therapies. Because the regulatory approval process rigorously guarantees that biosimilars have no clinically meaningful differences from their reference biologics, the industry often assumes adoption will be a natural, frictionless handover.
+        </p>
+        <p>
+          The reality across Europe paints a very different picture. Despite their massive potential, the integration of biosimilars into clinical practice remains highly uneven. Market share varies drastically not just between member states, but between specific hospitals and therapeutic areas. This variability reveals a critical insight for biopharma: successfully launching a biosimilar is rarely a scientific challenge; it is a complex structural and behavioral one.
+        </p>
+      </div>
+
+      <div class="editorial-section">
+        <div class="editorial-text">
+          <h2>The Illusion of the "Passive Market"</h2>
+          <p>
+            A major roadblock to biosimilar integration is the misconception that data alone changes prescribing behavior. While clinical parity is proven in the dossier, trust must be built in the clinic.
+          </p>
+          <p>
+            Healthcare providers and pharmacists often exhibit significant hesitancy, driven by concerns over immunogenicity, the need for further clinical trials, and ambiguity surrounding transition policies. For example, studies reveal a striking lack of knowledge and comfort regarding biosimilar substitution among community pharmacists. Education is the operational linchpin; if knowledge gaps are not proactively addressed through targeted interventions, they severely fracture prescriber confidence and patient trust.
+          </p>
+          <div class="pullquote">
+            <p>“Clinical parity is established in the lab, but market parity is won in the clinic. Biosimilar adoption is fundamentally a behavioral challenge.”</p>
+            <span>— The Adoption Barrier</span>
+          </div>
+        </div>
+        
+        <div class="editorial-diagram">
+          <figure class="diagram-card">
+            <div class="diagram-header">
+              <span class="diagram-badge">Diagram A</span>
+              <h3 class="diagram-title">The Adoption Bottleneck</h3>
+            </div>
+            <div class="diagram-content">
+              <svg viewBox="0 0 900 450">
+                <style>
+                  .funnel-bg { fill: #E7F2ED; stroke: #0F3D3E; stroke-width: 2; }
+                  .blockage { fill: #FFF8F1; stroke: #B18132; stroke-width: 2; rx: 8; transition: all 0.3s; cursor: pointer; }
+                  .blockage:hover { fill: #B18132; transform: scale(1.05); }
+                  .blockage:hover + .block-text { fill: #FFFFFF !important; }
+                  .arrow-flow { stroke: #0F3D3E; stroke-width: 4; marker-end: url(#arrow); animation: pulseFlow 2s infinite; }
+                  @keyframes pulseFlow { 0% { opacity: 0.4; } 50% { opacity: 1; } 100% { opacity: 0.4; } }
+                </style>
+                <defs>
+                  <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#0F3D3E" />
+                  </marker>
+                </defs>
+
+                <polygon points="100,50 800,50 600,400 300,400" class="funnel-bg" opacity="0.5"/>
+                
+                <text x="450" y="90" text-anchor="middle" font-weight="800" font-size="22" fill="#0F3D3E !important">Proven Clinical Equivalence</text>
+                <text x="450" y="115" text-anchor="middle" font-weight="500" font-size="14" fill="#4A5553 !important">EMA Approval &amp; Dossier Submission</text>
+                
+                <line x1="450" y1="130" x2="450" y2="160" class="arrow-flow" />
+
+                <g transform="translate(250, 160)">
+                  <rect width="400" height="50" class="blockage"/>
+                  <text x="200" y="32" text-anchor="middle" font-weight="700" font-size="16" fill="#B18132 !important" class="block-text">Provider Hesitancy &amp; Knowledge Gaps</text>
+                </g>
+
+                <line x1="450" y1="210" x2="450" y2="240" class="arrow-flow" />
+
+                <g transform="translate(300, 240)">
+                  <rect width="300" height="50" class="blockage"/>
+                  <text x="150" y="32" text-anchor="middle" font-weight="700" font-size="16" fill="#B18132 !important" class="block-text">Patchwork Substitution Laws</text>
+                </g>
+
+                <line x1="450" y1="290" x2="450" y2="320" class="arrow-flow" />
+
+                <g transform="translate(330, 320)">
+                  <rect width="240" height="50" class="blockage"/>
+                  <text x="120" y="32" text-anchor="middle" font-weight="700" font-size="16" fill="#B18132 !important" class="block-text">Patient Anxiety &amp; Consent</text>
+                </g>
+
+                <line x1="450" y1="370" x2="450" y2="400" class="arrow-flow" />
+
+                <text x="450" y="425" text-anchor="middle" font-weight="800" font-size="20" fill="#0F3D3E !important">Actual Market Uptake</text>
+              </svg>
+            </div>
+            <div class="caption">
+              <strong>Interactive:</strong> Hover over the structural blockages. Scientific success is continually throttled by behavioral friction points before reaching the market.
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <div class="editorial-section reverse">
+        <div class="editorial-text">
+          <h2>Navigating the Regulatory &amp; Economic Patchwork</h2>
+          <p>
+            The European Union is not a single, unified market for biosimilars. Discrepancies between European Medicines Agency (EMA) guidelines and national regulations create a patchwork of local requirements that deeply impact market entry and interchangeability practices.
+          </p>
+          <p>
+            Furthermore, economic incentives act as powerful, yet highly localized, drivers of uptake. National tender processes, particularly in inpatient hospital settings, dictate pricing competitiveness and utilization rates. Interestingly, structural cost-control measures behave differently; evidence suggests that explicit quota regulations are significantly more effective at increasing biosimilar use than priority prescribing mandates.
+          </p>
+        </div>
+        
+        <div class="editorial-diagram">
+          <figure class="diagram-card">
+            <div class="diagram-header">
+              <span class="diagram-badge">Diagram B</span>
+              <h3 class="diagram-title">The Policy Impact Matrix</h3>
+            </div>
+            
+            <div class="diagram-content" style="padding: 1.5rem;">
+              <style>
+                .policy-grid {
+                  display: grid;
+                  grid-template-columns: 120px 1fr 1fr;
+                  grid-template-rows: auto 1fr 1fr;
+                  gap: 12px;
+                  width: 100%;
+                }
+                .pg-col-head { font-weight: 700; font-size: 1.1rem; color: #1F2726; text-align: center; align-self: end; padding-bottom: 8px; }
+                .pg-row-head { font-weight: 700; font-size: 1.05rem; color: #1F2726; text-align: right; padding-right: 15px; align-self: center; }
+                
+                .pg-cell {
+                  border-radius: 12px; padding: 1.5rem 1rem;
+                  display: flex; flex-direction: column; justify-content: center; align-items: center;
+                  text-align: center; cursor: default; min-height: 130px;
+                  transition: transform 0.3s ease, box-shadow 0.3s ease;
+                }
+                .pg-cell:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); z-index: 10;}
+                
+                .pg-high { background: #1C3835; color: #FFFFFF; }
+                .pg-mod { background: linear-gradient(135deg, #EAD5AE, #CFAA6D); color: #2B1D0B; }
+                .pg-low { background: #EAEBE9; border: 1px solid #D0D0D0; color: #1F2726; }
+
+                .pg-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; }
+                .pg-desc { font-size: 0.9rem; font-weight: 500; opacity: 0.9; line-height: 1.3; margin: 0; }
+
+                @media (max-width: 600px) {
+                  .policy-grid { grid-template-columns: 80px 1fr 1fr; gap: 8px; }
+                  .pg-cell { padding: 1rem 0.5rem; min-height: 100px; }
+                  .pg-title { font-size: 1rem; }
+                  .pg-desc { font-size: 0.75rem; }
+                  .pg-col-head, .pg-row-head { font-size: 0.9rem; }
+                }
+              </style>
+
+              <div class="policy-grid">
+                <div></div>
+                <div class="pg-col-head">Open Market</div>
+                <div class="pg-col-head">Tender Processes</div>
+
+                <div class="pg-row-head">Explicit Quotas</div>
+                <div class="pg-cell pg-mod">
+                  <div class="pg-title">Moderate Impact</div>
+                  <div class="pg-desc">Forces baseline adoption, but lacks competitive pricing drive.</div>
+                </div>
+                <div class="pg-cell pg-high">
+                  <div class="pg-title">Maximum Impact</div>
+                  <div class="pg-desc">Combines mandatory volume with aggressive price competitiveness.</div>
+                </div>
+
+                <div class="pg-row-head">Priority Prescribing</div>
+                <div class="pg-cell pg-low">
+                  <div class="pg-title">Limited Impact</div>
+                  <div class="pg-desc">Suggestions are frequently overridden by prescriber hesitancy.</div>
+                </div>
+                <div class="pg-cell pg-mod">
+                  <div class="pg-title">Conditional Impact</div>
+                  <div class="pg-desc">Relies heavily on institutional governance to enforce compliance.</div>
+                </div>
+              </div>
+            </div>
+            <div class="caption">
+              <strong>Insights:</strong> Explicit quotas combined with formal tender processes yield the highest structural integration rates.
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <div class="editorial-section">
+        <div class="editorial-text">
+          <h2>The Ecosystem Approach to Governance</h2>
+          <p>
+            If fragmented policies stifle adoption, cohesive clinical governance accelerates it. Biosimilar integration cannot be left to passive market forces; it requires deliberate, orchestrated stakeholder choreography.
+          </p>
+          <p>
+            The rapid and thorough uptake of specific biosimilars in Denmark serves as a prime example. Their success was not accidental—it was facilitated by a cohesive national strategy that involved a centralized task force, aligned stakeholders, and focused education. At the institutional level, hospitals equipped with proactive "Biosimilars Steering Groups" and clear transition guidelines experience much higher acceptance rates among clinicians. Internal policy and structured governance are the ultimate catalysts for adoption.
+          </p>
+          <div class="pullquote">
+            <p>“Successful integration requires moving away from siloed product launches toward active, multi-stakeholder clinical governance.”</p>
+            <span>— Strategic Governance</span>
+          </div>
+        </div>
+        <div class="editorial-diagram">
+          <figure class="diagram-card">
+            <div class="diagram-header">
+              <span class="diagram-badge">Diagram C</span>
+              <h3 class="diagram-title">The Integration Flywheel</h3>
+            </div>
+            <div class="diagram-content">
+              <svg viewBox="0 0 900 450">
+                <defs>
+                  <marker id="flyArrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                    <path d="M0,2 L8,5 L0,8 Z" fill="#B18132" />
+                  </marker>
+                </defs>
+                <style>
+                  .fly-ring { transform-origin: 450px 225px; animation: spinFly 40s linear infinite; }
+                  @keyframes spinFly { 100% { transform: rotate(360deg); } }
+                  .node-circle { fill: #FFFFFF; stroke: #0F3D3E; stroke-width: 3; transition: transform 0.3s; cursor: pointer; }
+                  .node-circle:hover { transform: scale(1.1); fill: #E7F2ED; }
+                  .node-text-title { font-weight: 800; font-size: 16px; fill: #1F2726; text-anchor: middle; pointer-events: none;}
+                  .node-text-sub { font-weight: 500; font-size: 13px; fill: #4A5553; text-anchor: middle; pointer-events: none;}
+                </style>
+                
+                <g class="fly-ring">
+                  <path d="M 450 60 A 165 165 0 0 1 615 225" fill="none" stroke="#B18132" stroke-width="4" stroke-dasharray="10,6" marker-end="url(#flyArrow)"/>
+                  <path d="M 615 225 A 165 165 0 0 1 450 390" fill="none" stroke="#B18132" stroke-width="4" stroke-dasharray="10,6" marker-end="url(#flyArrow)"/>
+                  <path d="M 450 390 A 165 165 0 0 1 285 225" fill="none" stroke="#B18132" stroke-width="4" stroke-dasharray="10,6" marker-end="url(#flyArrow)"/>
+                  <path d="M 285 225 A 165 165 0 0 1 450 60" fill="none" stroke="#B18132" stroke-width="4" stroke-dasharray="10,6" marker-end="url(#flyArrow)"/>
+                </g>
+
+                <text x="450" y="215" text-anchor="middle" font-weight="800" font-size="22" fill="#0F3D3E !important">Sustainable</text>
+                <text x="450" y="245" text-anchor="middle" font-weight="800" font-size="22" fill="#0F3D3E !important">Adoption</text>
+
+                <g transform="translate(450, 60)">
+                  <circle cx="0" cy="0" r="55" class="node-circle"/>
+                  <text x="0" y="-5" class="node-text-title">Centralized</text>
+                  <text x="0" y="15" class="node-text-title">Task Force</text>
+                </g>
+
+                <g transform="translate(615, 225)">
+                  <circle cx="0" cy="0" r="55" class="node-circle"/>
+                  <text x="0" y="-5" class="node-text-title">Targeted</text>
+                  <text x="0" y="15" class="node-text-title">Education</text>
+                </g>
+
+                <g transform="translate(450, 390)">
+                  <circle cx="0" cy="0" r="55" class="node-circle"/>
+                  <text x="0" y="-5" class="node-text-title">Provider</text>
+                  <text x="0" y="15" class="node-text-title">Confidence</text>
+                </g>
+
+                <g transform="translate(285, 225)">
+                  <circle cx="0" cy="0" r="55" class="node-circle"/>
+                  <text x="0" y="-5" class="node-text-title">Institutional</text>
+                  <text x="0" y="15" class="node-text-title">Support</text>
+                </g>
+
+              </svg>
+            </div>
+            <div class="caption">
+              <strong>Interactive:</strong> The self-reinforcing cycle of successful integration. Governance drives education, which unlocks confidence and institutional mandate.
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <div class="centered-block" style="margin-top: 2rem;">
+        <h2>Strategic Foresight for Industry</h2>
+        <p>
+          For market access professionals and policymakers, the mandate is clear: launching a biosimilar requires a highly differentiated strategy compared to generic drugs. Biopharma must look beyond the clinical trial and build commercialization strategies that tackle policy harmonization, creative pricing, and relentless provider education simultaneously. By understanding the specific dynamics of local healthcare systems, the industry can unlock the true value of biosimilars—ensuring the sustainability of healthcare resources and dramatically expanding patient access to biological treatments.
+        </p>
+      </div>
+
+    </article>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curriculum Vitae | Mayuri Methuku</title>
+  <meta name="description" content="View and download the formal Curriculum Vitae of Mayuri Methuku." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== THEME VARIABLES ===== */
+    :root {
+      --font-serif: "Playfair Display", serif;
+      --font-sans: "Source Sans 3", sans-serif;
+
+      --col-teal-dark: #0F3D3E;
+      --col-teal-med: #134740;
+      --col-gold: #D7A75F;
+      --col-gold-dark: #B18132;
+      --col-text-main: #1F2726;
+      --col-text-muted: #4A5553;
+      
+      --shadow-soft: 0 14px 30px rgba(0, 0, 0, 0.08);
+      --shadow-heavy: 0 20px 40px rgba(0, 0, 0, 0.15);
+      --radius-card: 16px;
+    }
+
+    /* ===== BASE SETTINGS ===== */
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    
+    body {
+      font-family: var(--font-sans);
+      color: var(--col-text-main);
+      line-height: 1.7;
+      font-size: 17px;
+      background: linear-gradient(120deg, #f3faf6 0%, #fff6ec 30%, #e2efe9 65%, #f6f1eb 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 38s ease-in-out infinite;
+    }
+
+    @keyframes gradientShift { 
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    a { text-decoration: none; color: inherit; transition: color 0.2s; }
+    a:hover { color: var(--col-teal-med); }
+
+    /* ===== AURORA RIBBON BG ===== */
+    .mm-ribbon-bg { position: fixed; inset: -20%; pointer-events: none; z-index: -3; overflow: hidden; }
+    .mm-ribbon {
+      position: absolute; height: 140vh; width: 0; top: -22vh; right: -35vw;
+      transform: rotate(12deg); transform-origin: top right; opacity: 0.55;
+      box-shadow: -120px 0 80px 40px rgba(255, 255, 255, 0.9), -50px 0 55px 28px rgba(23, 110, 104, 0.70), 0 0 55px 28px rgba(210, 162, 90, 0.65), 60px 0 55px 28px rgba(7, 34, 32, 0.72), 135px 0 80px 40px rgba(255, 255, 255, 0.85);
+      animation: mmRibbonSlide linear infinite;
+    }
+    @keyframes mmRibbonSlide { from { right: -40vw; } to { right: 125vw; } }
+    .r1 { animation-duration: 48s; animation-delay: -0s; }
+    .r2 { animation-duration: 52s; animation-delay: -5s; }
+    .r3 { animation-duration: 44s; animation-delay: -10s; }
+
+    /* ===== MAIN LAYOUT CONTAINER ===== */
+    .mm-shell { max-width: 1400px; margin: 0 auto; padding: 1.4rem 2rem 5rem; }
+
+    /* ===== HEADER ===== */
+    .mm-header { display: flex; align-items: center; justify-content: space-between; padding-top: 0.3rem; padding-bottom: 2rem; }
+    .mm-brand { font-family: var(--font-serif); font-size: 1.2rem; letter-spacing: 0.16em; text-transform: uppercase; color: #0b2e30; }
+    .mm-nav { display: flex; flex-wrap: wrap; gap: 0.7rem; font-size: 0.88rem; }
+    .mm-nav a { padding: 0.35rem 0.85rem; border-radius: 999px; color: #435452; font-weight: 500;}
+    .mm-nav a:hover { background: rgba(15, 61, 62, 0.08); color: #0b2e30; }
+    .mm-nav a.active { background: rgba(15, 61, 62, 0.12); color: #0b2e30; box-shadow: 0 6px 14px rgba(0,0,0,0.12); font-weight: 600;}
+
+    /* ===== VIEWER LAYOUT ===== */
+    article.viewer-wrapper {
+      background: rgba(255, 255, 255, 0.75);
+      padding: 4rem 3rem;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+      backdrop-filter: blur(12px);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header.article-head {
+      text-align: center;
+      border-bottom: 1px solid rgba(15, 61, 62, 0.1);
+      padding-bottom: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    .kicker { font-size: 0.85rem; font-weight: 700; color: var(--col-gold-dark); letter-spacing: 0.2em; text-transform: uppercase; display: block; margin-bottom: 0.8rem; }
+    h1 { font-family: var(--font-serif); font-size: 2.8rem; line-height: 1.15; color: var(--col-teal-dark); margin: 0 0 1rem; }
+    .subtitle { font-size: 1.2rem; color: var(--col-text-muted); font-weight: 400; line-height: 1.6; max-width: 600px; margin: 0 auto; }
+
+    /* ===== BUTTONS ===== */
+    .btn-row { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; }
+    .btn { 
+      display: inline-flex; align-items: center; justify-content: center; padding: 0.9rem 2.5rem; 
+      border-radius: 50px; font-weight: 700; font-size: 1rem; text-decoration: none; transition: all 0.2s; 
+      gap: 10px;
+    }
+    .btn-primary { background: var(--col-teal-dark); color: #fff; box-shadow: 0 4px 15px rgba(15,61,62,0.3); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,61,62,0.4); color: #fff; }
+    .btn-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ===== PDF CONTAINER ===== */
+    .pdf-container {
+      width: 100%;
+      height: 850px; 
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-heavy);
+      border: 1px solid rgba(15, 61, 62, 0.2);
+      background: #f8f9fa;
+      position: relative;
+    }
+    
+    .pdf-frame { width: 100%; height: 100%; border: none; display: block; }
+
+    .mobile-fallback {
+      display: none; text-align: center; padding: 2rem; background: #FFF8F1;
+      border: 1px solid #B18132; border-radius: 12px; margin-bottom: 2rem; color: #946519;
+    }
+
+    /* ===== RESPONSIVE COLLAPSE ===== */
+    @media (max-width: 850px) {
+      article.viewer-wrapper { padding: 3rem 1.5rem; }
+      h1 { font-size: 2.4rem; } 
+      .pdf-container { height: 600px; }
+      .mobile-fallback { display: block; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="mm-ribbon-bg">
+    <div class="mm-ribbon r1"></div>
+    <div class="mm-ribbon r2"></div>
+    <div class="mm-ribbon r3"></div>
+  </div>
+
+  <div class="mm-shell">
+    
+    <header class="mm-header">
+      <div class="mm-brand">Mayuri Methuku</div>
+      <nav class="mm-nav">
+        <a href="../index.html">Home</a>
+        <a href="../experience.html">Experience</a>
+        <a href="../projects/index.html">Projects</a>
+        <a href="index.html" class="active">CV</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <article class="viewer-wrapper">
+      
+      <header class="article-head">
+        <span class="kicker">Standardized Resume</span>
+        <h1>Curriculum Vitae</h1>
+        <div class="subtitle">
+          A comprehensive overview of my professional experience, academic background, and core competencies.
+        </div>
+        
+        <div class="btn-row">
+          <a href="/assets/Mayuri_Methuku_Resume_2025.pdf" target="_blank" download="Mayuri_Methuku_Resume_2025.pdf" class="btn btn-primary">
+            <svg class="btn-icon" viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download Formal PDF
+          </a>
+        </div>
+      </header>
+
+      <div class="mobile-fallback">
+        <strong>Viewing on Mobile?</strong> For the best reading experience, please use the Download button above to view the PDF natively on your device.
+      </div>
+
+      <div class="pdf-container">
+        <iframe 
+          class="pdf-frame" 
+          src="/assets/Mayuri_Methuku_Resume_2025.pdf#view=FitH" 
+          title="Mayuri Methuku CV"
+          type="application/pdf">
+          <p>Your browser does not support inline PDFs. <a href="/assets/Mayuri_Methuku_Resume_2025.pdf">Download the PDF</a> to view it.</p>
+        </iframe>
+      </div>
+
+    </article>
+  </div>
+
+</body>
+</html>

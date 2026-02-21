@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EU JCA Readiness Playbook | Projects</title>
+  <meta name="description" content="A strategic playbook for navigating the complexities of EU Joint Clinical Assessment." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== THEME VARIABLES ===== */
+    :root {
+      --font-serif: "Playfair Display", serif;
+      --font-sans: "Source Sans 3", sans-serif;
+
+      --col-teal-dark: #0F3D3E;
+      --col-teal-med: #134740;
+      --col-gold: #D7A75F;
+      --col-gold-dark: #B18132;
+      --col-text-main: #1F2726;
+      --col-text-muted: #4A5553;
+      
+      --shadow-soft: 0 14px 30px rgba(0, 0, 0, 0.08);
+      --radius-card: 16px;
+    }
+
+    /* ===== BASE SETTINGS ===== */
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    
+    body {
+      font-family: var(--font-sans);
+      color: var(--col-text-main);
+      line-height: 1.7;
+      font-size: 17px;
+      background: linear-gradient(120deg, #f3faf6 0%, #fff6ec 30%, #e2efe9 65%, #f6f1eb 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 38s ease-in-out infinite;
+    }
+
+    @keyframes gradientShift { 
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    a { text-decoration: none; color: inherit; transition: color 0.2s; }
+    a:hover { color: var(--col-teal-med); }
+
+    /* ===== AURORA RIBBON BG ===== */
+    .mm-ribbon-bg { position: fixed; inset: -20%; pointer-events: none; z-index: -3; overflow: hidden; }
+    .mm-ribbon {
+      position: absolute; height: 140vh; width: 0; top: -22vh; right: -35vw;
+      transform: rotate(12deg); transform-origin: top right; opacity: 0.55;
+      box-shadow: -120px 0 80px 40px rgba(255, 255, 255, 0.9), -50px 0 55px 28px rgba(23, 110, 104, 0.70), 0 0 55px 28px rgba(210, 162, 90, 0.65), 60px 0 55px 28px rgba(7, 34, 32, 0.72), 135px 0 80px 40px rgba(255, 255, 255, 0.85);
+      animation: mmRibbonSlide linear infinite;
+    }
+    @keyframes mmRibbonSlide { from { right: -40vw; } to { right: 125vw; } }
+    .r1 { animation-duration: 48s; animation-delay: -0s; }
+    .r2 { animation-duration: 52s; animation-delay: -5s; }
+    .r3 { animation-duration: 44s; animation-delay: -10s; }
+
+    /* ===== MAIN LAYOUT CONTAINER ===== */
+    .mm-shell {
+      max-width: 1400px; 
+      margin: 0 auto;
+      padding: 1.4rem 2rem 5rem;
+    }
+
+    /* ===== HEADER ===== */
+    .mm-header { display: flex; align-items: center; justify-content: space-between; padding-top: 0.3rem; padding-bottom: 2rem; }
+    .mm-brand { font-family: var(--font-serif); font-size: 1.2rem; letter-spacing: 0.16em; text-transform: uppercase; color: #0b2e30; }
+    .mm-nav { display: flex; flex-wrap: wrap; gap: 0.7rem; font-size: 0.88rem; }
+    .mm-nav a { padding: 0.35rem 0.85rem; border-radius: 999px; color: #435452; font-weight: 500;}
+    .mm-nav a:hover { background: rgba(15, 61, 62, 0.08); color: #0b2e30; }
+    .mm-nav a.active { background: rgba(15, 61, 62, 0.12); color: #0b2e30; box-shadow: 0 6px 14px rgba(0,0,0,0.12); font-weight: 600;}
+
+    /* ===== EDITORIAL LAYOUT ===== */
+    article.editorial-wrapper {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4rem 3rem;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+      backdrop-filter: blur(10px);
+    }
+
+    header.article-head {
+      max-width: 850px;
+      margin: 0 auto 3rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(15, 61, 62, 0.1);
+      padding-bottom: 2.5rem;
+    }
+    
+    .centered-block {
+      max-width: 850px;
+      margin: 0 auto 5rem;
+    }
+
+    /* ===== PROPORTIONATE GRID LAYOUT ===== */
+    .editorial-section {
+      display: grid;
+      /* Balanced 50/50 split ensures neither column dwarfs the other */
+      grid-template-columns: 1fr 1fr; 
+      gap: 4.5rem;
+      /* Vertically centers short diagrams beside tall text */
+      align-items: center; 
+      margin-bottom: 6rem;
+    }
+
+    .editorial-section.reverse .editorial-text { order: 2; }
+    .editorial-section.reverse .editorial-diagram { order: 1; }
+
+    .editorial-text { display: flex; flex-direction: column; justify-content: flex-start; }
+
+    /* ===== TYPOGRAPHY ===== */
+    .kicker { font-size: 0.85rem; font-weight: 700; color: var(--col-gold-dark); letter-spacing: 0.2em; text-transform: uppercase; display: block; margin-bottom: 0.8rem; }
+    h1 { font-family: var(--font-serif); font-size: 2.8rem; line-height: 1.15; color: var(--col-teal-dark); margin: 0 0 1rem; }
+    .subtitle { font-size: 1.2rem; color: var(--col-text-muted); font-weight: 400; line-height: 1.6; }
+    
+    h2 { font-family: var(--font-serif); color: var(--col-teal-dark); font-size: 2rem; margin-top: 0; margin-bottom: 1.2rem; line-height: 1.2;}
+    p { margin-bottom: 1.5rem; text-align: justify; hyphens: auto; font-size: 1.05rem; color: rgba(16, 44, 43, 0.92);}
+
+    .dropcap::first-letter { float: left; font-family: var(--font-serif); font-size: 4.2rem; line-height: 0.85; font-weight: 700; margin-right: 12px; margin-top: 6px; color: var(--col-teal-dark); }
+    
+    /* Elegant Pull Quotes */
+    .pullquote { margin: 2rem 0; padding: 2rem; background: linear-gradient(135deg, rgba(231, 242, 237, 0.6), rgba(255, 248, 241, 0.6)); border-left: 4px solid var(--col-gold-dark); border-radius: 8px; }
+    .pullquote p { font-family: var(--font-serif); font-size: 1.4rem; font-style: italic; color: var(--col-teal-dark); margin: 0; text-align: left; line-height: 1.4;}
+    .pullquote span { display: block; margin-top: 12px; font-size: 0.85rem; font-family: var(--font-sans); color: var(--col-gold-dark); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700;}
+
+    /* ===== DIAGRAM STYLING ===== */
+    .diagram-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 61, 62, 0.15);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      width: 100%;
+      margin-bottom: 0; /* Removed bottom margin inside grid */
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .diagram-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+    
+    .diagram-header { background: rgba(231, 242, 237, 0.4); padding: 15px 25px; border-bottom: 1px solid rgba(15, 61, 62, 0.1); display: flex; align-items: baseline; gap: 12px; }
+    .diagram-badge { font-size: 0.75rem; font-weight: 700; color: var(--col-gold-dark); text-transform: uppercase; letter-spacing: 0.15em; }
+    .diagram-title { font-family: var(--font-serif); font-weight: 600; font-size: 1.15rem; color: var(--col-teal-dark); margin: 0; }
+    
+    /* Added more vertical padding to give wide diagrams breathing room */
+    .diagram-content { padding: 40px 30px; background: white; display: flex; justify-content: center; align-items: center; }
+    .caption { padding: 15px 30px; font-size: 0.95rem; color: var(--col-text-muted); background: #fafafa; border-top: 1px solid #eee; text-align: left;}
+    
+    svg { width: 100%; height: auto; display: block; max-height: 400px; }
+    svg text { font-family: var(--font-sans) !important; pointer-events: none; }
+    
+    /* ===== RESPONSIVE COLLAPSE ===== */
+    @media (max-width: 1024px) { .editorial-section { gap: 3rem; } }
+    @media (max-width: 850px) {
+      article.editorial-wrapper { padding: 3rem 1.5rem; }
+      .editorial-section { grid-template-columns: 1fr; gap: 2.5rem; margin-bottom: 4rem; align-items: start;}
+      .editorial-section.reverse { grid-template-columns: 1fr; }
+      .editorial-section.reverse .editorial-text { order: 1; }
+      .editorial-section.reverse .editorial-diagram { order: 2; }
+      h1 { font-size: 2.4rem; } h2 { font-size: 1.8rem; }
+      .diagram-content { padding: 20px 15px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="mm-ribbon-bg">
+    <div class="mm-ribbon r1"></div>
+    <div class="mm-ribbon r2"></div>
+    <div class="mm-ribbon r3"></div>
+  </div>
+
+  <div class="mm-shell">
+    
+    <header class="mm-header">
+      <div class="mm-brand">Mayuri Methuku</div>
+      <nav class="mm-nav">
+        <a href="../index.html">Home</a>
+        <a href="../experience.html">Experience</a>
+        <a href="index.html" class="active">Projects</a>
+        <a href="../cv.html">CV</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <article class="editorial-wrapper">
+      
+      <header class="article-head">
+        <span class="kicker">Strategic Readiness · Oncology</span>
+        <h1>Navigating EU JCA Readiness</h1>
+        <div class="subtitle">
+          Building a comprehensive strategy playbook to align global and tactical-level readiness for an upcoming Joint Clinical Assessment (JCA) submission.
+        </div>
+      </header>
+
+      <div class="centered-block">
+        <p class="dropcap">
+          Preparing for the EU Joint Clinical Assessment (JCA) requires a massive operational shift for biopharma. The challenge is rarely a lack of data; rather, it is aligning global preparatory activities, local affiliates, and cross-functional evidence generation across disparate teams.
+        </p>
+        <p>
+          To systematically outline strategic and tactical-level readiness for a late-stage oncology asset in LA SCCHN, I supported the development of a comprehensive JCA Strategy Playbook. Rather than serving as a standard gap analysis, this playbook acted as a definitive operational roadmap. It captured ongoing organizational efforts—from mini-PICOS exercises to launch readiness plans—and synthesized them into a unified, phased strategy.
+        </p>
+        
+        <div class="pullquote">
+          <p>“True JCA readiness transcends gap analysis; it requires the strict operational alignment of global strategy with localized execution.”</p>
+          <span>— Strategic Objective</span>
+        </div>
+      </div>
+
+      <div class="editorial-section">
+        <div class="editorial-text">
+          <h2>The Architecture of Readiness</h2>
+          <p>
+            Many organizations treat JCA preparation as a static checklist. However, true readiness requires an operational engine that details exact activities, milestones, timelines, and deliverables.
+          </p>
+          <p>
+            To achieve this, the playbook was architected into six distinct pillars. This modular approach allowed cross-functional teams to clearly own their specific workstreams—whether managing internal dossier workflows or navigating external scientific engagement—while maintaining a clear, unified line-of-sight to the ultimate submission date.
+          </p>
+        </div>
+        
+        <div class="editorial-diagram">
+          <figure class="diagram-card">
+            <div class="diagram-header">
+              <span class="diagram-badge">Diagram A</span>
+              <h3 class="diagram-title">The Strategy Playbook Structure</h3>
+            </div>
+            
+            <div class="diagram-content" style="padding: 30px;">
+              <style>
+                .pillars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; width: 100%; }
+                .pillar-cell {
+                  border-radius: 12px; padding: 1.5rem 1rem; display: flex; flex-direction: column; justify-content: center; align-items: center;
+                  text-align: center; cursor: default; min-height: 120px; background: #F5F7F6; border: 1px solid #DDE7E1;
+                  transition: transform 0.3s ease, background 0.3s;
+                }
+                .pillar-cell:hover { transform: translateY(-5px); background: #E7F2ED; border-color: #0F3D3E; box-shadow: 0 8px 16px rgba(15,61,62,0.1); z-index: 2;}
+                .pillar-num { font-size: 1.6rem; font-weight: 800; color: #B18132; margin-bottom: 5px; font-family: var(--font-serif); }
+                .pillar-title { font-size: 1.1rem; font-weight: 700; color: #0F3D3E; line-height: 1.25; }
+                
+                @media (max-width: 600px) {
+                  .pillars-grid { grid-template-columns: 1fr; }
+                  .pillar-cell { padding: 1rem; min-height: 80px; flex-direction: row; gap: 20px; justify-content: flex-start; text-align: left; }
+                  .pillar-num { margin-bottom: 0; }
+                }
+              </style>
+
+              <div class="pillars-grid">
+                <div class="pillar-cell">
+                  <div class="pillar-num">01</div>
+                  <div class="pillar-title">Global Preparatory<br>Activities</div>
+                </div>
+                <div class="pillar-cell">
+                  <div class="pillar-num">02</div>
+                  <div class="pillar-title">Pre-Scoping<br>Process</div>
+                </div>
+                <div class="pillar-cell">
+                  <div class="pillar-num">03</div>
+                  <div class="pillar-title">Dossier Preparation<br>Plan</div>
+                </div>
+                <div class="pillar-cell">
+                  <div class="pillar-num">04</div>
+                  <div class="pillar-title">Publication<br>of Results</div>
+                </div>
+                <div class="pillar-cell">
+                  <div class="pillar-num">05</div>
+                  <div class="pillar-title">Internal Stakeholder<br>Engagement</div>
+                </div>
+                <div class="pillar-cell">
+                  <div class="pillar-num">06</div>
+                  <div class="pillar-title">External Stakeholder<br>Engagement</div>
+                </div>
+              </div>
+            </div>
+            <div class="caption">
+              <strong>Interactive:</strong> The six operational chapters organizing the tactical execution of JCA readiness.
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <div class="editorial-section reverse">
+        <div class="editorial-text">
+          <h2>Sourcing the Right Evidence</h2>
+          <p>
+            A successful JCA hinges on anticipating and answering the correct questions. Under the new European framework, the formulation of the PICO (Population, Intervention, Comparator, Outcomes) is a highly scrutinized, critical process.
+          </p>
+          <div class="pullquote">
+            <p>“A robust assessment is anchored in a precise PICO, validated by clinical experts, and inextricably linked to the primary Clinical Study Report.”</p>
+            <span>— Core Principle</span>
+          </div>
+          <p>
+            The playbook mapped out clear pathways for the early involvement of external stakeholders, specifically leveraging the insights of patients and clinical subject matter experts. This external input directly informs the PICO development, ensuring the strategy remains grounded in clinical reality. Ultimately, the entire assessment must be anchored to the submission dossier, with the Clinical Study Report (CSR) acting as the unassailable primary data source.
+          </p>
+        </div>
+        
+        <div class="editorial-diagram">
+          <figure class="diagram-card">
+            <div class="diagram-header">
+              <span class="diagram-badge">Diagram B</span>
+              <h3 class="diagram-title">The PICO Evidence Feed</h3>
+            </div>
+            <div class="diagram-content">
+              <svg viewBox="0 0 920 350">
+                <defs>
+                  <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#0F3D3E" />
+                  </marker>
+                </defs>
+                <style>
+                  .float-node { animation: nodeFloat 4s ease-in-out infinite alternate; cursor: default; }
+                  .float-node:hover { filter: drop-shadow(0 10px 15px rgba(0,0,0,0.15)); }
+                  .delay-1 { animation-delay: 1s; }
+                  @keyframes nodeFloat { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+                  
+                  .path-line { stroke-dasharray: 10; animation: dashMove 20s linear infinite; }
+                  @keyframes dashMove { to { stroke-dashoffset: -400; } }
+
+                  .pico-main-box { transition: all 0.3s ease; transform-origin: center; transform-box: fill-box; cursor: default;}
+                  .pico-main-box:hover { transform: scale(1.03); filter: drop-shadow(0 12px 20px rgba(0,0,0,0.15)); }
+                </style>
+                
+                <g class="float-node">
+                  <rect x="30" y="80" width="260" height="80" rx="12" fill="#E7F2ED" stroke="#0F3D3E" stroke-width="2"/>
+                  <text x="160" y="120" text-anchor="middle" font-weight="800" font-size="18" fill="#0F3D3E">External Experts</text>
+                  <text x="160" y="145" text-anchor="middle" font-weight="600" font-size="14" fill="#4A5553">Patients &amp; Clinical SMEs</text>
+                </g>
+
+                <g class="float-node delay-1">
+                  <rect x="30" y="200" width="260" height="80" rx="12" fill="#FFF8F1" stroke="#B18132" stroke-width="2"/>
+                  <text x="160" y="240" text-anchor="middle" font-weight="800" font-size="18" fill="#B18132">Primary Data</text>
+                  <text x="160" y="265" text-anchor="middle" font-weight="600" font-size="14" fill="#946519">Clinical Study Report (CSR)</text>
+                </g>
+
+                <path class="path-line" d="M 300 120 C 400 120, 400 175, 510 175" fill="none" stroke="#0F3D3E" stroke-width="3" marker-end="url(#arrowTeal)"/>
+                <path class="path-line" d="M 300 240 C 400 240, 400 175, 510 175" fill="none" stroke="#0F3D3E" stroke-width="3" marker-end="url(#arrowTeal)"/>
+
+                <g class="pico-main-box" transform="translate(530, 125)">
+                  <rect x="0" y="0" width="340" height="110" rx="12" fill="#0F3D3E"/>
+                  <text x="170" y="50" text-anchor="middle" font-weight="800" font-size="22" fill="#FFFFFF">PICO Development</text>
+                  <text x="170" y="80" text-anchor="middle" font-weight="500" font-size="16" fill="#E7F2ED">&amp; Final Assessment Report</text>
+                </g>
+              </svg>
+            </div>
+            <div class="caption">
+              <strong>Flow:</strong> Qualitative external expert involvement merges with quantitative CSR data to formulate the central PICO questions.
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <div class="editorial-section">
+        <div class="editorial-text">
+          <h2>Factual Accuracy & The Burden of Proof</h2>
+          <p>
+            A critical insight for industry is understanding the strict boundaries of the assessor's role: it is the responsibility of the Health Technology Developer (HTD) to provide robust, assessment-ready analysis. Assessors are not expected to undertake additional data analyses.
+          </p>
+          <div class="pullquote">
+            <p>“The burden of proof rests entirely on the developer. Assessors are there to evaluate the evidence, not to analyze it.”</p>
+            <span>— The Assessor Boundary</span>
+          </div>
+          <p>
+            Because this burden rests solely on the manufacturer, ensuring data integrity is paramount. The playbook embedded a dedicated procedure for the "Factual Accuracy Check," a systematic phase allowing teams to identify, classify, and formally correct specific errors before finalization. 
+          </p>
+          <p>
+            The ultimate goal is an assessment report endorsed by full consensus. However, the framework pragmatically dictates that if full agreement cannot be reached, divergent scientific opinions must be formally incorporated—alongside their scientific grounds—before the report is deemed complete.
+          </p>
+        </div>
+        <div class="editorial-diagram">
+          <figure class="diagram-card">
+            <div class="diagram-header">
+              <span class="diagram-badge">Diagram C</span>
+              <h3 class="diagram-title">The Endorsement Pathway</h3>
+            </div>
+            <div class="diagram-content">
+              <svg viewBox="0 0 980 350">
+                <style>
+                  .flow-box { transition: all 0.3s ease; transform-origin: center; transform-box: fill-box; cursor: default; }
+                  .flow-box:hover { transform: scale(1.05); filter: drop-shadow(0 8px 12px rgba(0,0,0,0.15)); }
+                  
+                  .dash-flow { stroke-dasharray: 8; animation: moveDash 15s linear infinite; }
+                  @keyframes moveDash { to { stroke-dashoffset: -200; } }
+                </style>
+                
+                <g class="flow-box" transform="translate(30, 130)">
+                  <rect width="220" height="80" rx="10" fill="#EAEBE9" stroke="#A0A0A0" stroke-width="2"/>
+                  <text x="110" y="40" text-anchor="middle" font-weight="800" font-size="18" fill="#1F2726">Initial Draft</text>
+                  <text x="110" y="65" text-anchor="middle" font-weight="600" font-size="14" fill="#4A5553">(HTD Analysis)</text>
+                </g>
+
+                <line x1="260" y1="170" x2="350" y2="170" stroke="#B18132" stroke-width="3" class="dash-flow" />
+
+                <g class="flow-box" transform="translate(360, 130)">
+                  <rect width="250" height="80" rx="10" fill="#FFF8F1" stroke="#B18132" stroke-width="2"/>
+                  <text x="125" y="40" text-anchor="middle" font-weight="800" font-size="18" fill="#B18132">Factual Accuracy Check</text>
+                  <text x="125" y="65" text-anchor="middle" font-weight="600" font-size="14" fill="#946519">Error Correction Phase</text>
+                </g>
+
+                <line x1="620" y1="170" x2="680" y2="170" stroke="#0F3D3E" stroke-width="3" class="dash-flow" />
+
+                <path d="M 680 170 L 710 170 L 710 90 L 730 90" fill="none" stroke="#0F3D3E" stroke-width="3"/>
+                <path d="M 680 170 L 710 170 L 710 250 L 730 250" fill="none" stroke="#A0A0A0" stroke-width="3"/>
+
+                <g class="flow-box" transform="translate(740, 50)">
+                  <rect width="180" height="80" rx="10" fill="#1C3835"/>
+                  <text x="90" y="40" text-anchor="middle" font-weight="800" font-size="18" fill="#FFFFFF">Consensus</text>
+                  <text x="90" y="65" text-anchor="middle" font-weight="500" font-size="14" fill="#E7F2ED">Endorsed Report</text>
+                </g>
+
+                <g class="flow-box" transform="translate(740, 210)">
+                  <rect width="180" height="80" rx="10" fill="#FFFFFF" stroke="#D0D0D0" stroke-width="2"/>
+                  <text x="90" y="40" text-anchor="middle" font-weight="800" font-size="16" fill="#1F2726">Divergent Opinion</text>
+                  <text x="90" y="65" text-anchor="middle" font-weight="600" font-size="13" fill="#4A5553">Incorporated into Report</text>
+                </g>
+              </svg>
+            </div>
+            <div class="caption">
+              <strong>Caption:</strong> The structural pathway from developer analysis, through formal factual checks, leading to final endorsement or the required inclusion of divergent opinions.
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <div class="centered-block" style="margin-top: 2rem;">
+        <h2>What this means for execution</h2>
+        <p>
+          The transition to EU JCA is not merely a regulatory shift; it is a complex project management and strategic alignment challenge. Success requires moving away from siloed operations toward a heavily choreographed, cross-functional timeline. By building a comprehensive strategy playbook, biopharma teams can convert daunting regulatory uncertainty into a series of highly disciplined, measurable, and achievable actions.
+        </p>
+      </div>
+
+    </article>
+  </div>
+
+</body>
+</html>

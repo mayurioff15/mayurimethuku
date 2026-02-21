@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridging the Evidence Gap | Projects</title>
+  <meta name="description" content="A decision-relevant perspective on early RWE integration in HTA." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== THEME VARIABLES ===== */
+    :root {
+      --font-serif: "Playfair Display", serif;
+      --font-sans: "Source Sans 3", sans-serif;
+
+      --col-teal-dark: #0F3D3E;
+      --col-teal-med: #134740;
+      --col-gold: #D7A75F;
+      --col-gold-dark: #B18132;
+      --col-text-main: #1F2726;
+      --col-text-muted: #4A5553;
+      
+      --shadow-soft: 0 14px 30px rgba(0, 0, 0, 0.08);
+      --radius-card: 16px;
+    }
+
+    /* ===== BASE SETTINGS ===== */
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    
+    body {
+      font-family: var(--font-sans);
+      color: var(--col-text-main);
+      line-height: 1.7;
+      font-size: 17px;
+      background: linear-gradient(120deg, #f3faf6 0%, #fff6ec 30%, #e2efe9 65%, #f6f1eb 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 38s ease-in-out infinite;
+    }
+
+    @keyframes gradientShift { 
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    a { text-decoration: none; color: inherit; transition: color 0.2s; }
+    a:hover { color: var(--col-teal-med); }
+
+    /* ===== AURORA RIBBON BG ===== */
+    .mm-ribbon-bg { position: fixed; inset: -20%; pointer-events: none; z-index: -3; overflow: hidden; }
+    .mm-ribbon {
+      position: absolute; height: 140vh; width: 0; top: -22vh; right: -35vw;
+      transform: rotate(12deg); transform-origin: top right; opacity: 0.55;
+      box-shadow: -120px 0 80px 40px rgba(255, 255, 255, 0.9), -50px 0 55px 28px rgba(23, 110, 104, 0.70), 0 0 55px 28px rgba(210, 162, 90, 0.65), 60px 0 55px 28px rgba(7, 34, 32, 0.72), 135px 0 80px 40px rgba(255, 255, 255, 0.85);
+      animation: mmRibbonSlide linear infinite;
+    }
+    @keyframes mmRibbonSlide { from { right: -40vw; } to { right: 125vw; } }
+    .r1 { animation-duration: 48s; animation-delay: -0s; }
+    .r2 { animation-duration: 52s; animation-delay: -5s; }
+    .r3 { animation-duration: 44s; animation-delay: -10s; }
+
+    /* ===== MAIN LAYOUT CONTAINER ===== */
+    .mm-shell {
+      max-width: 1400px; 
+      margin: 0 auto;
+      padding: 1.4rem 2rem 5rem;
+    }
+
+    /* ===== HEADER ===== */
+    .mm-header { display: flex; align-items: center; justify-content: space-between; padding-top: 0.3rem; padding-bottom: 2rem; }
+    .mm-brand { font-family: var(--font-serif); font-size: 1.2rem; letter-spacing: 0.16em; text-transform: uppercase; color: #0b2e30; }
+    .mm-nav { display: flex; flex-wrap: wrap; gap: 0.7rem; font-size: 0.88rem; }
+    .mm-nav a { padding: 0.35rem 0.85rem; border-radius: 999px; color: #435452; font-weight: 500;}
+    .mm-nav a:hover { background: rgba(15, 61, 62, 0.08); color: #0b2e30; }
+    .mm-nav a.active { background: rgba(15, 61, 62, 0.12); color: #0b2e30; box-shadow: 0 6px 14px rgba(0,0,0,0.12); font-weight: 600;}
+
+    /* ===== EDITORIAL LAYOUT ===== */
+    article.editorial-wrapper {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4rem 3rem;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+      backdrop-filter: blur(10px);
+    }
+
+    header.article-head {
+      max-width: 850px;
+      margin: 0 auto 3rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(15, 61, 62, 0.1);
+      padding-bottom: 2.5rem;
+    }
+    
+    .centered-block {
+      max-width: 850px;
+      margin: 0 auto 5rem;
+    }
+
+    /* Side-by-Side Grid */
+    .editorial-section {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr; 
+      gap: 4rem;
+      align-items: start; /* FIXED: Aligns text to the top of the diagrams */
+      margin-bottom: 6rem;
+    }
+
+    /* Alternating alignment */
+    .editorial-section.reverse {
+      grid-template-columns: 1.2fr 1fr;
+    }
+    .editorial-section.reverse .editorial-text { order: 2; }
+    .editorial-section.reverse .editorial-diagram { order: 1; }
+
+    .editorial-text { display: flex; flex-direction: column; justify-content: flex-start; }
+
+    /* ===== TYPOGRAPHY ===== */
+    .kicker { font-size: 0.85rem; font-weight: 700; color: var(--col-gold-dark); letter-spacing: 0.2em; text-transform: uppercase; display: block; margin-bottom: 0.8rem; }
+    h1 { font-family: var(--font-serif); font-size: 2.8rem; line-height: 1.15; color: var(--col-teal-dark); margin: 0 0 1rem; }
+    .subtitle { font-size: 1.2rem; color: var(--col-text-muted); font-weight: 400; line-height: 1.6; }
+    
+    h2 { font-family: var(--font-serif); color: var(--col-teal-dark); font-size: 2rem; margin-top: 0; margin-bottom: 1.2rem; line-height: 1.2;}
+    p { margin-bottom: 1.5rem; text-align: justify; hyphens: auto; font-size: 1.05rem; color: rgba(16, 44, 43, 0.92);}
+
+    .dropcap::first-letter { float: left; font-family: var(--font-serif); font-size: 4.2rem; line-height: 0.85; font-weight: 700; margin-right: 12px; margin-top: 6px; color: var(--col-teal-dark); }
+    
+    .pullquote { margin: 2rem 0; padding: 2rem; background: linear-gradient(135deg, rgba(231, 242, 237, 0.6), rgba(255, 248, 241, 0.6)); border-left: 4px solid var(--col-gold-dark); border-radius: 8px; }
+    .pullquote p { font-family: var(--font-serif); font-size: 1.4rem; font-style: italic; color: var(--col-teal-dark); margin: 0; text-align: left; }
+    .pullquote span { display: block; margin-top: 10px; font-size: 0.85rem; font-family: var(--font-sans); color: var(--col-gold-dark); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;}
+
+    /* ===== DIAGRAM STYLING ===== */
+    .diagram-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 61, 62, 0.15);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      width: 100%;
+      margin-bottom: 2rem; /* Spacing if diagrams are stacked */
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .diagram-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+    
+    .diagram-header { background: rgba(231, 242, 237, 0.4); padding: 15px 25px; border-bottom: 1px solid rgba(15, 61, 62, 0.1); display: flex; align-items: baseline; gap: 12px; }
+    .diagram-badge { font-size: 0.75rem; font-weight: 700; color: var(--col-gold-dark); text-transform: uppercase; letter-spacing: 0.15em; }
+    .diagram-title { font-family: var(--font-serif); font-weight: 600; font-size: 1.15rem; color: var(--col-teal-dark); margin: 0; }
+    .diagram-content { padding: 30px; background: white; }
+    .caption { padding: 15px 30px; font-size: 0.95rem; color: var(--col-text-muted); background: #fafafa; border-top: 1px solid #eee; text-align: left;}
+    
+    /* Base SVG styles */
+    svg { width: 100%; height: auto; display: block; }
+    svg text { font-family: var(--font-sans) !important; fill: #1F2726; pointer-events: none; }
+    
+    /* ===== RESPONSIVE COLLAPSE ===== */
+    @media (max-width: 1024px) { .editorial-section { gap: 2.5rem; } }
+    @media (max-width: 850px) {
+      article.editorial-wrapper { padding: 3rem 1.5rem; }
+      .editorial-section { grid-template-columns: 1fr; gap: 2rem; margin-bottom: 4rem; }
+      .editorial-section.reverse { grid-template-columns: 1fr; }
+      .editorial-section.reverse .editorial-text { order: 1; }
+      .editorial-section.reverse .editorial-diagram { order: 2; }
+      h1 { font-size: 2.4rem; } h2 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="mm-ribbon-bg">
+    <div class="mm-ribbon r1"></div>
+    <div class="mm-ribbon r2"></div>
+    <div class="mm-ribbon r3"></div>
+  </div>
+
+  <div class="mm-shell">
+    
+    <header class="mm-header">
+      <div class="mm-brand">Mayuri Methuku</div>
+      <nav class="mm-nav">
+        <a href="../index.html">Home</a>
+        <a href="../experience.html">Experience</a>
+        <a href="index.html" class="active">Projects</a>
+        <a href="../cv.html">CV</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <article class="editorial-wrapper">
+      
+      <header class="article-head">
+        <span class="kicker">Industry · Policy · Evidence</span>
+        <h1>Bridging the Evidence Gap</h1>
+        <div class="subtitle">
+          A decision-first perspective on why HTA choices often arrive before certainty — and how real-world evidence becomes most valuable when scoped to the uncertainties that actually drive reimbursement outcomes.
+        </div>
+      </header>
+
+      <div class="centered-block">
+        <p class="dropcap">
+          In European health technology assessment, the problem is rarely that evidence is weak. More often, decisions are made before the evidence that matters can fully mature. Reimbursement bodies must decide quickly — at launch, or soon after — while follow-up is limited, comparative context is incomplete, and the practical realities of care are still unfolding. The result is a structural tension: certainty arrives after the decision, not before it.
+        </p>
+        <p>
+          My Master’s work examines what this timing mismatch implies for evidence strategy — and what changes when real-world evidence (RWE) is treated not as a post-hoc “patch,” but as a deliberately designed, decision-relevant component of early HTA dialogue. The core claim is simple: evidence planning works best when it starts from the decision — and then asks which uncertainties actually move that decision.
+        </p>
+      </div>
+
+      <div class="centered-block" style="max-width: 1000px;">
+        <figure class="diagram-card">
+          <div class="diagram-header">
+            <span class="diagram-badge">Diagram A</span>
+            <h3 class="diagram-title">The Evidence Timing Gap</h3>
+          </div>
+          <div class="diagram-content">
+            <svg viewBox="0 0 900 280">
+              <style>
+                .draw-line { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 2s ease-out forwards; }
+                .draw-line-delay { animation-delay: 0.5s; }
+                @keyframes draw { to { stroke-dashoffset: 0; } }
+                .pop-node { opacity: 0; transform-box: fill-box; transform-origin: center; animation: pop 0.4s cubic-bezier(0.17, 0.67, 0.83, 0.67) forwards; }
+                @keyframes pop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+                .decision-node { transition: all 0.3s ease; cursor: pointer; }
+                .decision-node:hover { r: 10; fill: #D7A75F; filter: drop-shadow(0 0 5px rgba(215,167,95,0.5)); }
+                .connector-line { opacity: 0; transition: opacity 0.3s; stroke: #D7A75F; stroke-width: 2; stroke-dasharray: 4; }
+                .decision-group:hover .connector-line { opacity: 1; }
+              </style>
+              
+              <text x="50" y="80" font-weight="700" font-size="16" fill="#0F3D3E !important">Clinical Evidence Maturity</text>
+              <line class="draw-line" x1="240" y1="100" x2="800" y2="100" stroke="#0F3D3E" stroke-width="3" />
+              
+              <circle class="pop-node" style="animation-delay: 0.2s" cx="240" cy="100" r="8" fill="#0F3D3E" />
+              <text x="240" y="135" text-anchor="middle" font-weight="600" font-size="15" fill="#4A5553 !important">Trial results</text>
+              
+              <circle class="pop-node" style="animation-delay: 1.0s" cx="480" cy="100" r="8" fill="#0F3D3E" />
+              <text x="480" y="135" text-anchor="middle" font-weight="600" font-size="15" fill="#4A5553 !important">Follow-up</text>
+              
+              <circle class="pop-node" style="animation-delay: 1.8s" cx="800" cy="100" r="8" fill="#0F3D3E" />
+              <text x="800" y="135" text-anchor="middle" font-weight="600" font-size="15" fill="#4A5553 !important">Long-term outcomes</text>
+  
+              <text x="50" y="190" font-weight="700" font-size="16" fill="#B18132 !important">HTA Decision Points</text>
+              <line class="draw-line draw-line-delay" x1="280" y1="210" x2="580" y2="210" stroke="#B18132" stroke-width="3" />
+              
+              <g class="decision-group">
+                <line x1="280" y1="210" x2="240" y2="100" class="connector-line" />
+                <circle class="pop-node decision-node" style="animation-delay: 0.7s" cx="280" cy="210" r="9" fill="#B18132" />
+                <text x="280" y="245" text-anchor="middle" font-weight="600" font-size="15" fill="#4A5553 !important">Submission</text>
+              </g>
+              <g class="decision-group">
+                <line x1="580" y1="210" x2="480" y2="100" class="connector-line" />
+                <circle class="pop-node decision-node" style="animation-delay: 1.3s" cx="580" cy="210" r="9" fill="#B18132" />
+                <text x="580" y="245" text-anchor="middle" font-weight="600" font-size="15" fill="#4A5553 !important">Reimbursement</text>
+              </g>
+              <text x="700" y="180" fill="#B18132 !important" font-weight="700" font-size="16" style="opacity: 0.7">Timing Gap</text>
+            </svg>
+          </div>
+          <div class="caption">
+            <strong>Interactive:</strong> Hover over the orange decision nodes to reveal the gap between reimbursement timing and clinical maturity.
+          </div>
+        </figure>
+      </div>
+
+
+      <div class="editorial-section">
+        <div class="editorial-text">
+          <h2>More evidence isn’t always better evidence</h2>
+          <p>
+            A common industry response to uncertainty is to generate more data. The instinct is understandable — but it often misses the mechanism. Not all uncertainty is the kind that additional real-world data can resolve. RWE becomes powerful when it targets the uncertainties that actually determine reimbursement reasoning — and less useful when it attempts to substitute for controlled evidence where causal attribution dominates.
+          </p>
+          <div class="pullquote">
+            <p>“Real-world evidence is not a universal solution. Its value depends on which uncertainty is being addressed — and when the decision is made.”</p>
+            <span>— reading the matrix (Diagram B)</span>
+          </div>
+          <p>
+            The matrix is a practical constraint, not a philosophical one. RWE is highly decision-relevant when uncertainty arises from real-world utilization, adherence, or resource use — areas where trial assumptions routinely diverge from practice. Its value becomes more conditional in comparative contexts, where randomization is infeasible but counterfactuals can be approximated. By contrast, when uncertainty is rooted in core clinical efficacy, RWE struggles to substitute for controlled evidence.
+          </p>
+        </div>
+        
+        <div class="editorial-diagram">
+          <figure class="diagram-card">
+            <div class="diagram-header">
+              <span class="diagram-badge">Diagram B</span>
+              <h3 class="diagram-title">Where RWE Actually Reduces Uncertainty</h3>
+            </div>
+            
+            <div class="diagram-content" style="padding: 2rem;">
+              <style>
+                .html-matrix {
+                  display: grid;
+                  grid-template-columns: 120px 1fr 1fr 1fr;
+                  grid-template-rows: auto 1fr 1fr 1fr;
+                  gap: 15px;
+                  width: 100%;
+                  align-items: stretch;
+                }
+
+                .hm-col-header { font-weight: 800; font-size: 1.1rem; color: #1F2726; text-align: center; align-self: end; padding-bottom: 10px; }
+                .hm-row-header { font-weight: 800; font-size: 1.05rem; color: #1F2726; text-align: right; padding-right: 15px; align-self: center; line-height: 1.3; }
+                .hm-subtext { font-weight: 600; font-size: 0.85rem; color: #4A5553; display: block; margin-top: 4px; }
+                
+                .hm-cell {
+                  border-radius: 12px;
+                  padding: 1.5rem 1rem;
+                  display: flex;
+                  flex-direction: column;
+                  justify-content: center;
+                  align-items: center;
+                  text-align: center;
+                  transition: transform 0.3s ease, box-shadow 0.3s ease;
+                  cursor: default;
+                  min-height: 120px;
+                }
+                
+                @keyframes floatMatrix {
+                  0%, 100% { transform: translateY(0); }
+                  50% { transform: translateY(-6px); }
+                }
+                .hm-cell.active { animation: floatMatrix 6s ease-in-out infinite; }
+                .hm-cell.active:hover {
+                  animation-play-state: paused;
+                  transform: scale(1.05) translateY(-8px);
+                  z-index: 10;
+                }
+
+                .hm-high { background: #1C3835; color: #FFFFFF; box-shadow: 0 8px 16px rgba(28, 56, 53, 0.25); animation-delay: 0s; }
+                .hm-cond { background: linear-gradient(135deg, #EAD5AE, #CFAA6D); color: #2B1D0B; box-shadow: 0 8px 16px rgba(207, 170, 109, 0.25); animation-delay: -2s; }
+                .hm-low { background: #EAEBE9; border: 1px solid #D0D0D0; color: #1F2726; animation-delay: -4s; }
+
+                .hm-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 5px; line-height: 1.2; }
+                .hm-desc { font-size: 0.9rem; font-weight: 500; opacity: 0.95; line-height: 1.3; margin: 0; }
+                .hm-icon { margin-bottom: 10px; width: 32px; height: 32px; }
+
+                @media (max-width: 600px) {
+                  .html-matrix { grid-template-columns: 80px 1fr 1fr 1fr; gap: 8px; }
+                  .hm-cell { padding: 1rem 0.5rem; min-height: 100px; }
+                  .hm-title { font-size: 1rem; }
+                  .hm-desc { font-size: 0.75rem; }
+                  .hm-col-header { font-size: 0.9rem; }
+                  .hm-row-header { font-size: 0.9rem; }
+                }
+              </style>
+
+              <div class="html-matrix">
+                <div class="hm-row-header" style="text-align: left; padding-right: 0;">
+                  Decision Relevance
+                  <span class="hm-subtext">High ↑</span>
+                </div>
+                <div class="hm-col-header">Clinical</div>
+                <div class="hm-col-header">Comparative</div>
+                <div class="hm-col-header">Economic</div>
+
+                <div class="hm-row-header">High Impact</div>
+                <div></div> 
+                <div></div> 
+                <div class="hm-cell active hm-high">
+                  <svg class="hm-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="20" r="4" />
+                    <path d="M12 14 v2 M12 24 v2 M6 20 h2 M16 20 h2 M8 16 l1.5 1.5 M16 24 l-1.5 -1.5 M8 24 l1.5 -1.5 M16 16 l-1.5 1.5" />
+                    <rect x="15" y="4" width="13" height="10" rx="2" />
+                    <path d="M17 10 L20 7 L23 10 L26 6" />
+                  </svg>
+                  <div class="hm-title">High Value</div>
+                  <div class="hm-desc">Utilization & Resource Use</div>
+                </div>
+
+                <div class="hm-row-header">Conditional</div>
+                <div></div> 
+                <div class="hm-cell active hm-cond">
+                  <svg class="hm-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 6 L16 28 M9 28 L23 28 M6 6 L26 6" />
+                    <path d="M6 6 L2 16 L10 16 Z" />
+                    <path d="M26 6 L22 16 L30 16 Z" />
+                  </svg>
+                  <div class="hm-title">Conditional Value</div>
+                  <div class="hm-desc">Comparative Contexts</div>
+                </div>
+                <div></div> 
+
+                <div class="hm-row-header">
+                  Limited
+                  <span class="hm-subtext">Low ↓</span>
+                </div>
+                <div class="hm-cell active hm-low">
+                  <svg class="hm-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="14" width="16" height="8" rx="4" transform="rotate(-45 10 18)" />
+                    <line x1="6" y1="12" x2="12" y2="18" />
+                    <path d="M18 4 L30 4 L30 14 L18 14 Z" />
+                    <path d="M20 11 L23 7 L26 10 L28 6" />
+                  </svg>
+                  <div class="hm-title">Limited Suitability</div>
+                  <div class="hm-desc">Core Efficacy</div>
+                </div>
+                <div></div> 
+                <div></div> 
+              </div>
+            </div>
+            <div class="caption">
+              <strong>Interactive:</strong> Hover over the individual boxes. RWE creates the most value when it targets real-world utilization rather than replacing randomized trials.
+            </div>
+          </figure>
+        </div>
+      </div>
+
+
+      <div class="editorial-section reverse">
+        <div class="editorial-text">
+          <h2>Early dialogue is evidence design, not paperwork</h2>
+          <p>
+            The difference between RWE that influences decisions and RWE that gets dismissed is often timing. Early HTA dialogue can operate as a coordination mechanism: it aligns questions, methods, and expectations before positions harden. Late dialogue is frequently corrective — reacting to a submitted story rather than shaping what gets measured in the first place.
+          </p>
+        </div>
+        <div class="editorial-diagram">
+          
+          <figure class="diagram-card">
+            <div class="diagram-header">
+              <span class="diagram-badge">Diagram C</span>
+              <h3 class="diagram-title">The Uncertainty Stack</h3>
+            </div>
+            <div class="diagram-content">
+              <svg viewBox="150 0 600 420" class="stack-svg">
+                <style>
+                  .stack-layer { opacity: 0; animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; cursor: default; transition: transform 0.3s ease, opacity 0.3s; }
+                  .l4 { animation-delay: 0.1s; } .l3 { animation-delay: 0.2s; } .l2 { animation-delay: 0.3s; } .l1 { animation-delay: 0.4s; }
+                  @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+                  .stack-svg:hover .stack-layer { opacity: 0.5; }
+                  .stack-svg .stack-layer:hover { opacity: 1; transform: scale(1.02); }
+                  
+                  .txt-dark { fill: #0F3D3E !important; }
+                  .txt-grey { fill: #4A5553 !important; }
+                  .txt-gold { fill: #B18132 !important; }
+                  .txt-white { fill: #FFFFFF !important; }
+                  .txt-light { fill: #E7F2ED !important; }
+                </style>
+                
+                <text x="450" y="30" text-anchor="middle" font-weight="800" font-size="20" class="txt-dark">Uncertainty is Layered</text>
+                
+                <g class="stack-layer l1">
+                  <rect x="240" y="60" width="420" height="75" rx="8" fill="#FFFFFF" stroke="#ccc" />
+                  <rect x="240" y="60" width="8" height="75" rx="4" fill="#ccc" />
+                  <text x="450" y="95" text-anchor="middle" font-weight="700" font-size="18" class="txt-grey">Statistical Uncertainty</text>
+                  <text x="450" y="118" text-anchor="middle" font-size="14" style="fill:#777 !important;">precision · variance · sample size</text>
+                </g>
+                <g class="stack-layer l2">
+                  <rect x="215" y="145" width="470" height="75" rx="8" fill="#E7F2ED" stroke="#134740" />
+                  <rect x="215" y="145" width="8" height="75" rx="4" fill="#134740" />
+                  <text x="450" y="180" text-anchor="middle" font-weight="700" font-size="18" class="txt-dark">Clinical Uncertainty</text>
+                  <text x="450" y="203" text-anchor="middle" font-size="14" class="txt-dark">generalizability · endpoints · durability</text>
+                </g>
+                <g class="stack-layer l3">
+                  <rect x="190" y="230" width="520" height="75" rx="8" fill="#FFF8F1" stroke="#B18132" />
+                  <rect x="190" y="230" width="8" height="75" rx="4" fill="#B18132" />
+                  <text x="450" y="265" text-anchor="middle" font-weight="700" font-size="18" class="txt-gold">Comparative Uncertainty</text>
+                  <text x="450" y="288" text-anchor="middle" font-size="14" class="txt-gold">comparators · pathways · counterfactuals</text>
+                </g>
+                <g class="stack-layer l4">
+                  <rect x="165" y="315" width="570" height="85" rx="8" fill="#0F3D3E" stroke="#0F3D3E" />
+                  <rect x="165" y="315" width="8" height="85" rx="4" fill="#0b2e30" />
+                  <text x="450" y="355" text-anchor="middle" font-weight="700" font-size="18" class="txt-white">Policy Uncertainty</text>
+                  <text x="450" y="378" text-anchor="middle" font-size="14" class="txt-light">decision rules · timing · payer constraints</text>
+                </g>
+              </svg>
+            </div>
+            <div class="caption">
+              <strong>Caption:</strong> Some uncertainty is methodological, but a large share is structural: it emerges from timing, decision rules, and payer constraints.
+            </div>
+          </figure>
+
+          <figure class="diagram-card" style="margin-bottom: 0;">
+            <div class="diagram-header">
+              <span class="diagram-badge">Diagram D</span>
+              <h3 class="diagram-title">Early Dialogue vs Late Dialogue</h3>
+            </div>
+            <div class="diagram-content">
+              <svg viewBox="0 0 900 280">
+                <style>
+                  .slide-in { stroke-dasharray: 600; stroke-dashoffset: 600; animation: slideIn 1.5s ease-out forwards; }
+                  @keyframes slideIn { to { stroke-dashoffset: 0; } }
+                </style>
+                <text x="50" y="60" font-weight="800" font-size="16" fill="#0F3D3E !important">Early Dialogue</text>
+                <line x1="220" y1="55" x2="800" y2="55" stroke="#eee" stroke-width="2" />
+                <line class="slide-in" x1="220" y1="55" x2="450" y2="55" stroke="#0F3D3E" stroke-width="4" />
+                <circle cx="220" cy="55" r="7" fill="#0F3D3E"/>
+                <text x="220" y="85" text-anchor="middle" font-weight="600" font-size="15">Advice</text>
+                <circle class="pop-node" style="animation-delay: 1.2s" cx="450" cy="55" r="7" fill="#0F3D3E"/>
+                <text x="450" y="85" text-anchor="middle" font-weight="600" font-size="15">Evidence Plan</text>
+                <text x="620" y="50" font-size="14" fill="#0F3D3E !important" font-style="italic">Space to design evidence</text>
+  
+                <text x="50" y="180" font-weight="800" font-size="16" fill="#B18132 !important">Late Dialogue</text>
+                <line x1="220" y1="175" x2="800" y2="175" stroke="#eee" stroke-width="2" />
+                <line class="slide-in" style="animation-delay: 0.5s" x1="550" y1="175" x2="800" y2="175" stroke="#B18132" stroke-width="4" />
+                <circle class="pop-node" style="animation-delay: 0.8s" cx="550" cy="175" r="7" fill="#B18132"/>
+                <text x="550" y="205" text-anchor="middle" font-weight="600" font-size="15">Submission</text>
+                <circle class="pop-node" style="animation-delay: 1.5s" cx="800" cy="175" r="7" fill="#B18132"/>
+                <text x="800" y="205" text-anchor="middle" font-weight="600" font-size="15">Appraisal</text>
+                <text x="380" y="170" font-size="14" fill="#B18132 !important" font-style="italic">Positions already hardened</text>
+              </svg>
+            </div>
+            <div class="caption">
+              <strong>Caption:</strong> Early HTA dialogue functions as evidence coordination; late dialogue tends to be corrective once expectations have already formed.
+            </div>
+          </figure>
+
+        </div>
+      </div>
+
+
+      <div class="editorial-section">
+        <div class="editorial-text">
+          <h2>When evidence travels — and when it breaks</h2>
+          <p>
+            Under evolving European processes, an additional constraint appears: evidence must “travel.” Some evidence generalizes well across health systems; other evidence fragments under local pressure — differences in comparators, pathways, utilization patterns, and thresholds. Joint assessment increases the value of evidence that generalizes — and raises the cost of misalignment.
+          </p>
+        </div>
+        <div class="editorial-diagram">
+          <figure class="diagram-card">
+            <div class="diagram-header">
+              <span class="diagram-badge">Diagram E</span>
+              <h3 class="diagram-title">Evidence That Travels vs Evidence That Breaks</h3>
+            </div>
+            <div class="diagram-content">
+              <svg viewBox="0 0 900 400">
+                 <style>
+                   .panel-group { transition: transform 0.3s ease; }
+                   .panel-group:hover { transform: translateY(-5px); }
+                   .left-panel { animation: slideRight 0.8s ease-out; }
+                   .right-panel { animation: slideLeft 0.8s ease-out; }
+                   @keyframes slideRight { from { transform: translateX(-50px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+                   @keyframes slideLeft { from { transform: translateX(50px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+                 </style>
+                 <g class="panel-group left-panel">
+                   <rect x="50" y="40" width="380" height="280" rx="12" fill="#E7F2ED" stroke="#0F3D3E" stroke-width="1"/>
+                   <text x="240" y="85" text-anchor="middle" font-weight="800" font-size="18" fill="#0F3D3E !important">Evidence that Travels</text>
+                   <text x="80" y="135" font-size="15">• Shared comparators & endpoints</text>
+                   <text x="80" y="175" font-size="15">• Transparent methods & assumptions</text>
+                   <text x="80" y="215" font-size="15">• Generalizable safety signals</text>
+                   <text x="80" y="255" font-size="15">• Coherent narrative under scrutiny</text>
+                 </g>
+                 <g class="panel-group right-panel">
+                   <rect x="470" y="40" width="380" height="280" rx="12" fill="#FFF8F1" stroke="#B18132" stroke-width="1"/>
+                   <text x="660" y="85" text-anchor="middle" font-weight="800" font-size="18" fill="#B18132 !important">Evidence that Breaks</text>
+                   <text x="500" y="135" font-size="15">• Local standard of care differs</text>
+                   <text x="500" y="175" font-size="15">• Price/threshold context diverges</text>
+                   <text x="500" y="215" font-size="15">• Utilization pathways differ</text>
+                   <text x="500" y="255" font-size="15">• Data infrastructure varies</text>
+                 </g>
+                 <line x1="450" y1="40" x2="450" y2="330" stroke="#ccc" stroke-dasharray="6,6" stroke-width="2"/>
+                 <text x="450" y="365" text-anchor="middle" font-size="14" font-style="italic" fill="#777 !important">Divergence Point</text>
+              </svg>
+            </div>
+            <div class="caption">
+              <strong>Caption:</strong> Joint clinical assessment increases the value of evidence that generalizes — and increases the cost of evidence that depends on local comparators, prices, or pathways.
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <div class="editorial-section reverse">
+        <div class="editorial-text">
+          <h2>From static submissions to lifecycle evidence strategy</h2>
+          <p>
+            Put together, these ideas point to a lifecycle model: reimbursement is not the end of evidence generation, but a moment within an evolving evidentiary process. Early advice clarifies which uncertainties matter. Initial decisions are made transparently. RWE is generated deliberately. Reassessment becomes an expected step — not an exception. Under this model, uncertainty is not eliminated. It is disciplined.
+          </p>
+        </div>
+        <div class="editorial-diagram">
+          <figure class="diagram-card">
+            <div class="diagram-header">
+              <span class="diagram-badge">Diagram F</span>
+              <h3 class="diagram-title">The Lifecycle Evidence Loop</h3>
+            </div>
+            <div class="diagram-content">
+              <svg viewBox="0 0 900 420">
+                <defs>
+                  <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#ccc" />
+                  </marker>
+                </defs>
+                <style>
+                  .loop-ring { transform-origin: center; animation: rotateRing 60s linear infinite; }
+                  @keyframes rotateRing { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+                  .loop-node { transition: transform 0.3s; cursor: default; }
+                  .loop-node:hover { transform: scale(1.1); }
+                </style>
+                <circle class="loop-ring" cx="450" cy="210" r="140" fill="none" stroke="#E7F2ED" stroke-width="24" stroke-dasharray="25, 12"/>
+                <text x="450" y="205" text-anchor="middle" font-weight="800" font-size="20" fill="#0F3D3E !important">Evolving</text>
+                <text x="450" y="235" text-anchor="middle" font-weight="800" font-size="20" fill="#0F3D3E !important">Evidence</text>
+                
+                <g class="loop-node" transform-origin="450 70">
+                  <circle cx="450" cy="70" r="45" fill="#FFF" stroke="#0F3D3E" stroke-width="3"/>
+                  <text x="450" y="65" text-anchor="middle" font-size="14" font-weight="700">Early</text>
+                  <text x="450" y="85" text-anchor="middle" font-size="14" font-weight="700">Advice</text>
+                </g>
+                <g class="loop-node" transform-origin="590 210">
+                  <circle cx="590" cy="210" r="45" fill="#FFF" stroke="#B18132" stroke-width="3"/>
+                  <text x="590" y="205" text-anchor="middle" font-size="14" font-weight="700">Initial</text>
+                  <text x="590" y="225" text-anchor="middle" font-size="14" font-weight="700">Decision</text>
+                </g>
+                <g class="loop-node" transform-origin="450 350">
+                  <circle cx="450" cy="350" r="45" fill="#FFF" stroke="#0F3D3E" stroke-width="3"/>
+                  <text x="450" y="345" text-anchor="middle" font-size="14" font-weight="700">RWE</text>
+                  <text x="450" y="365" text-anchor="middle" font-size="14" font-weight="700">in Use</text>
+                </g>
+                <g class="loop-node" transform-origin="310 210">
+                  <circle cx="310" cy="210" r="45" fill="#FFF" stroke="#B18132" stroke-width="3"/>
+                  <text x="310" y="205" text-anchor="middle" font-size="14" font-weight="700">Re-</text>
+                  <text x="310" y="225" text-anchor="middle" font-size="14" font-weight="700">assess</text>
+                </g>
+                
+                <path d="M 500 70 Q 640 70 610 170" fill="none" stroke="#ccc" stroke-dasharray="5,5" marker-end="url(#arrow)"/>
+                <path d="M 610 250 Q 640 350 500 350" fill="none" stroke="#ccc" stroke-dasharray="5,5" marker-end="url(#arrow)"/>
+                <path d="M 400 350 Q 260 350 290 250" fill="none" stroke="#ccc" stroke-dasharray="5,5" marker-end="url(#arrow)"/>
+                <path d="M 290 170 Q 260 70 400 70" fill="none" stroke="#ccc" stroke-dasharray="5,5" marker-end="url(#arrow)"/>
+              </svg>
+            </div>
+            <div class="caption">
+              <strong>Caption:</strong> Under a lifecycle model, evidence strategy does not end at reimbursement — it evolves through real-world use and structured reassessment.
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <div class="centered-block">
+        <h2>What this changes for industry</h2>
+        <p>
+          The practical shift is not “do more RWE.” It is “do the right RWE, at the right time, for the right decision.” That means diagnosing uncertainty early, treating dialogue as coordination rather than compliance, and aligning evidence generation with the reassessment pathways that HTA systems increasingly rely on. Under Europe’s evolving HTA landscape, many access risks originate upstream — before evidence is even generated. Addressing them requires design, not just analysis.
+        </p>
+
+        <div class="pullquote">
+          <p>“Good evidence does not speak for itself. It must arrive in time — and be designed for the decision it is meant to inform.”</p>
+          <span>— closing insight</span>
+        </div>
+      </div>
+
+    </article>
+  </div>
+
+</body>
+</html>

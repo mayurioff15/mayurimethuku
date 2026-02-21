@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mayuri Methuku – Market Access & HEOR</title>
+
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
+
+<meta name="description" content="Mayuri Methuku – Market Access & HEOR professional specialising in HTA, JCA readiness and evidence-based value communication." />
+
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@300;400;600&display=swap");
+
+/* ===== VARIABLES ===== */
+:root {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Source Sans 3", sans-serif;
+  
+  --col-teal-deep: #0F3D3E;
+  --col-teal-light: #1F6A5A;
+  --col-gold: #D7A75F;
+  --col-gold-dark: #B18132;
+  --col-white-soft: #F7FCFA;
+}
+
+html, body { margin: 0; padding: 0; overflow-x: hidden; height: 100%; }
+
+body {
+  font-family: var(--font-sans);
+  color: #1F2726;
+  line-height: 1.6;
+  background: #f3faf6; /* Fallback */
+}
+
+/* ===== NEW BACKGROUND: Breathing Aurora Mesh ===== */
+.aurora-container {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden;
+  background: linear-gradient(135deg, #f6f9fc 0%, #eefcf6 100%);
+}
+
+.aurora-orb {
+  position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.6;
+  animation: float 20s infinite ease-in-out alternate;
+}
+
+/* Orb 1: Deep Teal */
+.orb-1 {
+  width: 60vw; height: 60vw; top: -10%; left: -10%;
+  background: radial-gradient(circle, rgba(15,61,62,0.15) 0%, rgba(15,61,62,0) 70%);
+  animation-duration: 25s;
+}
+
+/* Orb 2: Gold/Champagne */
+.orb-2 {
+  width: 50vw; height: 50vw; bottom: -10%; right: -10%;
+  background: radial-gradient(circle, rgba(215,167,95,0.2) 0%, rgba(215,167,95,0) 70%);
+  animation-duration: 30s; animation-delay: -5s;
+}
+
+/* Orb 3: Sage/Teal Mix */
+.orb-3 {
+  width: 40vw; height: 40vw; top: 40%; left: 40%;
+  background: radial-gradient(circle, rgba(31,106,90,0.1) 0%, rgba(31,106,90,0) 70%);
+  animation-duration: 22s; animation-delay: -10s;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, -30px) scale(1.1); }
+}
+
+/* ===== LAYOUT ===== */
+.mm-shell { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
+
+/* Header */
+.mm-header { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0 3rem; }
+.mm-brand { font-family: var(--font-serif); font-size: 1.4rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--col-teal-deep); font-weight: 700; }
+
+.mm-nav { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.mm-nav a { 
+  text-decoration: none; color: #435452; padding: 0.5rem 1.2rem; border-radius: 999px; font-size: 0.95rem; font-weight: 500;
+  transition: all 0.2s ease;
+}
+.mm-nav a:hover { background: rgba(15, 61, 62, 0.08); color: var(--col-teal-deep); }
+.mm-nav a.active { background: rgba(15, 61, 62, 0.1); color: var(--col-teal-deep); font-weight: 600; }
+
+/* ===== HERO SECTION ===== */
+.mm-hero { display: flex; flex-wrap: wrap; gap: 3rem; align-items: stretch; }
+.mm-hero-left, .mm-hero-right { flex: 1 1 450px; }
+
+/* --- LEFT PANEL: Dark Glass --- */
+.mm-panel-text {
+  /* Dark Teal Glass for high contrast with white text */
+  background: rgba(15, 61, 62, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 3.5rem;
+  color: #fff;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  display: flex; flex-direction: column; justify-content: center;
+}
+
+.mm-eyebrow {
+  display: inline-block; font-size: 0.9rem; font-weight: 700; color: var(--col-gold); letter-spacing: 0.25em; text-transform: uppercase;
+  margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid rgba(215, 167, 95, 0.4); width: max-content;
+}
+
+.mm-title {
+  font-family: var(--font-serif); font-size: clamp(2.2rem, 3.5vw, 3.2rem); line-height: 1.1; margin: 0 0 1.2rem;
+  background: linear-gradient(to bottom right, #ffffff, #dbece9); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.mm-subtitle {
+  font-size: 1.1rem; color: rgba(231, 244, 241, 0.9); margin-bottom: 2rem; font-weight: 300; max-width: 38rem;
+}
+
+.mm-copy {
+  font-size: 1rem; color: rgba(231, 244, 241, 0.8); margin-bottom: 2.5rem; max-width: 40rem; line-height: 1.7;
+}
+
+/* Stats Grid (Restored) */
+.mm-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;
+  border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem;
+}
+.mm-stat-num { font-size: 1.4rem; font-weight: 700; color: var(--col-gold); display: block; }
+.mm-stat-lbl { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255,255,255,0.7); }
+
+/* Buttons */
+.mm-cta-row { display: flex; flex-wrap: wrap; gap: 1rem; }
+.mm-btn {
+  display: inline-flex; align-items: center; justify-content: center; padding: 0.9rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: all 0.2s ease;
+}
+.mm-btn-gold {
+  background: linear-gradient(135deg, #B18132, #946519); color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.3); border: none;
+}
+.mm-btn-outline {
+  background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3);
+}
+.mm-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+
+/* --- RIGHT PANEL: Interactive Card --- */
+.mm-hero-right {
+  display: flex; align-items: center; justify-content: center; perspective: 1200px;
+}
+
+.mm-card-container {
+  /* Frosted White Glass */
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  
+  border-radius: 24px;
+  padding: 2.5rem;
+  width: 100%; max-width: 360px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(15, 61, 62, 0.1);
+  transition: transform 0.1s ease-out; /* Smooth tilt */
+}
+
+/* Circle Image UPDATED */
+.mm-avatar {
+  width: 160px; height: 160px; margin: 0 auto 1.5rem; border-radius: 50%;
+  border: 4px solid #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  background: #eee url("/assets/Website_profile_picture.png") center/cover no-repeat;
+}
+
+.mm-card-name { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700; color: var(--col-teal-deep); margin-bottom: 0.2rem; }
+.mm-card-role { font-size: 0.95rem; color: #555; margin-bottom: 0.5rem; font-weight: 500; }
+.mm-card-loc  { font-size: 0.85rem; color: #888; margin-bottom: 1.5rem; display: block; }
+
+/* Tags (Restored) */
+.mm-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 1.5rem; }
+.mm-tag {
+  font-size: 0.75rem; padding: 0.35rem 0.85rem; border-radius: 20px;
+  background: var(--col-teal-deep); color: #fff; border: 1px solid var(--col-gold);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Card Actions */
+.mm-card-actions { display: flex; gap: 0.8rem; justify-content: center; margin-bottom: 1.5rem; }
+.mm-action-btn {
+  flex: 1; padding: 0.7rem 0; border-radius: 12px; font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: transform 0.2s;
+}
+.mm-ab-primary { background: linear-gradient(135deg, #1F6A5A, #0F3D3E); color: white; }
+.mm-ab-secondary { background: white; border: 1px solid #ddd; color: var(--col-teal-deep); }
+.mm-action-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+/* Meta (Restored) */
+.mm-meta {
+  border-top: 1px dashed #ccc; padding-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
+}
+.mm-meta-pill {
+  font-size: 0.75rem; padding: 0.25rem 0.6rem; background: #eefcf6; color: #356; border-radius: 6px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .mm-hero { flex-direction: column-reverse; }
+  .mm-panel-text { padding: 2.5rem; text-align: center; align-items: center; }
+  .mm-stats { width: 100%; text-align: center; }
+}
+</style>
+</head>
+
+<body>
+
+  <div class="aurora-container">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+
+  <div class="mm-shell">
+    
+    <header class="mm-header">
+      <div class="mm-brand">Mayuri Methuku</div>
+      <nav class="mm-nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="cv.html">CV</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="mm-hero">
+      
+      <div class="mm-hero-left">
+        <div class="mm-panel-text">
+          <div class="mm-eyebrow">Evidence · Value · Access</div>
+          <h1 class="mm-title">Helping biopharma tell a clear, evidence-based value story.</h1>
+          
+          <div class="mm-subtitle">
+            Market access & HEOR support across EU and U.S. – with a focus on HTA readiness, value communication and payer-relevant documentation.
+          </div>
+
+          <p class="mm-copy">
+            I work at the intersection of clinical evidence, payer expectations and operational delivery.
+            From EU HTA/JCA preparation to value dossiers, I help cross-functional teams align on a coherent, traceable story.
+          </p>
+
+          <div class="mm-stats">
+            <div>
+              <span class="mm-stat-num">5+ yrs</span>
+              <span class="mm-stat-lbl">Market Access & HEOR</span>
+            </div>
+            <div>
+              <span class="mm-stat-num">EU & US</span>
+              <span class="mm-stat-lbl">Evidence Settings</span>
+            </div>
+            <div>
+              <span class="mm-stat-num">Cross-func</span>
+              <span class="mm-stat-lbl">Clinical · MAx · Ops</span>
+            </div>
+          </div>
+
+          <div class="mm-cta-row">
+            <a href="https://www.linkedin.com/in/mayuri-methuku-market-access/" target="_blank" class="mm-btn mm-btn-gold">View LinkedIn Profile</a>
+            <a href="mailto:mayurioff15@gmail.com" class="mm-btn mm-btn-outline">Contact Me</a>
+            <a href="/assets/Mayuri_Methuku_Resume_2025.pdf" download="Mayuri_Methuku_Resume_2025.pdf" class="mm-btn mm-btn-outline">Download CV</a>
+            <a href="/assets/Mayuri_Methuku_Career_Portfolio.pdf" download="Mayuri_Methuku_Career_Portfolio.pdf" class="mm-btn mm-btn-outline">Career Portfolio</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mm-hero-right" id="tiltContainer">
+        <div class="mm-card-container" id="tiltCard">
+          <div class="mm-avatar"></div>
+          
+          <div class="mm-card-name">Mayuri Methuku</div>
+          <div class="mm-card-role">Market Access & HEOR Professional</div>
+          <span class="mm-card-loc">Oakwood, Illinois · Central Time (CST)</span>
+          
+          <div class="mm-tags">
+            <span class="mm-tag">HTA Compass™ Lead</span>
+            <span class="mm-tag">ISPOR Europe 2023</span>
+            <span class="mm-tag">Health Econ MSc</span>
+          </div>
+
+          <div class="mm-card-actions">
+            <a href="mailto:mayurioff15@gmail.com" class="mm-action-btn mm-ab-primary">Email</a>
+            <a href="https://www.linkedin.com/in/mayuri-methuku-market-access/" target="_blank" class="mm-action-btn mm-ab-secondary">LinkedIn</a>
+          </div>
+
+          <div class="mm-meta">
+            <span class="mm-meta-pill">Focus: EU HTA & JCA readiness</span>
+            <span class="mm-meta-pill">Strengths: Evidence strategy</span>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const container = document.getElementById('tiltContainer');
+    const card = document.getElementById('tiltCard');
+
+    if (window.matchMedia("(min-width: 900px)").matches) {
+      container.addEventListener('mousemove', (e) => {
+        const rect = container.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const xRot = -1 * ((y - rect.height/2) / 25); 
+        const yRot = (x - rect.width/2) / 25;
+
+        card.style.transform = `perspective(1000px) rotateX(${xRot}deg) rotateY(${yRot}deg)`;
+      });
+
+      container.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+      });
+    }
+  </script>
+
+</body>
+</html>

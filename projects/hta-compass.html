@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTA Compass™ | Projects</title>
+  <meta name="description" content="Digitizing EU JCA Readiness: Transforming fragmented workflows into a centralized, data-driven platform." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== THEME VARIABLES ===== */
+    :root {
+      --font-serif: "Playfair Display", serif;
+      --font-sans: "Source Sans 3", sans-serif;
+
+      --col-teal-dark: #0F3D3E;
+      --col-teal-med: #134740;
+      --col-gold: #D7A75F;
+      --col-gold-dark: #B18132;
+      --col-text-main: #1F2726;
+      --col-text-muted: #4A5553;
+      
+      --shadow-soft: 0 14px 30px rgba(0, 0, 0, 0.08);
+      --radius-card: 16px;
+    }
+
+    /* ===== BASE SETTINGS ===== */
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    
+    body {
+      font-family: var(--font-sans);
+      color: var(--col-text-main);
+      line-height: 1.7;
+      font-size: 17px;
+      background: linear-gradient(120deg, #f3faf6 0%, #fff6ec 30%, #e2efe9 65%, #f6f1eb 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 38s ease-in-out infinite;
+    }
+
+    @keyframes gradientShift { 
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    a { text-decoration: none; color: inherit; transition: color 0.2s; }
+    a:hover { color: var(--col-teal-med); }
+
+    /* ===== AURORA RIBBON BG ===== */
+    .mm-ribbon-bg { position: fixed; inset: -20%; pointer-events: none; z-index: -3; overflow: hidden; }
+    .mm-ribbon {
+      position: absolute; height: 140vh; width: 0; top: -22vh; right: -35vw;
+      transform: rotate(12deg); transform-origin: top right; opacity: 0.55;
+      box-shadow: -120px 0 80px 40px rgba(255, 255, 255, 0.9), -50px 0 55px 28px rgba(23, 110, 104, 0.70), 0 0 55px 28px rgba(210, 162, 90, 0.65), 60px 0 55px 28px rgba(7, 34, 32, 0.72), 135px 0 80px 40px rgba(255, 255, 255, 0.85);
+      animation: mmRibbonSlide linear infinite;
+    }
+    @keyframes mmRibbonSlide { from { right: -40vw; } to { right: 125vw; } }
+    .r1 { animation-duration: 48s; animation-delay: -0s; }
+    .r2 { animation-duration: 52s; animation-delay: -5s; }
+    .r3 { animation-duration: 44s; animation-delay: -10s; }
+
+    /* ===== MAIN LAYOUT CONTAINER ===== */
+    .mm-shell { max-width: 1400px; margin: 0 auto; padding: 1.4rem 2rem 5rem; }
+
+    /* ===== HEADER ===== */
+    .mm-header { display: flex; align-items: center; justify-content: space-between; padding-top: 0.3rem; padding-bottom: 2rem; }
+    .mm-brand { font-family: var(--font-serif); font-size: 1.2rem; letter-spacing: 0.16em; text-transform: uppercase; color: #0b2e30; }
+    .mm-nav { display: flex; flex-wrap: wrap; gap: 0.7rem; font-size: 0.88rem; }
+    .mm-nav a { padding: 0.35rem 0.85rem; border-radius: 999px; color: #435452; font-weight: 500;}
+    .mm-nav a:hover { background: rgba(15, 61, 62, 0.08); color: #0b2e30; }
+    .mm-nav a.active { background: rgba(15, 61, 62, 0.12); color: #0b2e30; box-shadow: 0 6px 14px rgba(0,0,0,0.12); font-weight: 600;}
+
+    /* ===== EDITORIAL LAYOUT ===== */
+    article.editorial-wrapper {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4rem 3rem;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+      backdrop-filter: blur(10px);
+    }
+
+    header.article-head {
+      max-width: 850px;
+      margin: 0 auto 3rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(15, 61, 62, 0.1);
+      padding-bottom: 2.5rem;
+    }
+    
+    .centered-block { max-width: 850px; margin: 0 auto 5rem; }
+
+    /* ===== PROPORTIONATE GRID LAYOUT ===== */
+    .editorial-section {
+      display: grid; 
+      grid-template-columns: 1fr 1fr; /* Balanced 50/50 split */
+      gap: 4.5rem; 
+      align-items: center; /* Vertically centers short diagrams with tall text */
+      margin-bottom: 6rem;
+    }
+    .editorial-section.reverse { grid-template-columns: 1fr 1fr; }
+    .editorial-section.reverse .editorial-text { order: 2; }
+    .editorial-section.reverse .editorial-diagram { order: 1; }
+
+    .editorial-text { display: flex; flex-direction: column; justify-content: flex-start; }
+
+    /* ===== TYPOGRAPHY ===== */
+    .kicker { font-size: 0.85rem; font-weight: 700; color: var(--col-gold-dark); letter-spacing: 0.2em; text-transform: uppercase; display: block; margin-bottom: 0.8rem; }
+    h1 { font-family: var(--font-serif); font-size: 2.8rem; line-height: 1.15; color: var(--col-teal-dark); margin: 0 0 1rem; }
+    .subtitle { font-size: 1.2rem; color: var(--col-text-muted); font-weight: 400; line-height: 1.6; }
+    h2 { font-family: var(--font-serif); color: var(--col-teal-dark); font-size: 2rem; margin-top: 0; margin-bottom: 1.2rem; line-height: 1.2;}
+    p { margin-bottom: 1.5rem; text-align: justify; hyphens: auto; font-size: 1.05rem; color: rgba(16, 44, 43, 0.92);}
+
+    .dropcap::first-letter { float: left; font-family: var(--font-serif); font-size: 4.2rem; line-height: 0.85; font-weight: 700; margin-right: 12px; margin-top: 6px; color: var(--col-teal-dark); }
+    
+    .pullquote { margin: 2rem 0; padding: 2rem; background: linear-gradient(135deg, rgba(231, 242, 237, 0.6), rgba(255, 248, 241, 0.6)); border-left: 4px solid var(--col-gold-dark); border-radius: 8px; }
+    .pullquote p { font-family: var(--font-serif); font-size: 1.4rem; font-style: italic; color: var(--col-teal-dark); margin: 0; text-align: left; line-height: 1.4; }
+    .pullquote span { display: block; margin-top: 12px; font-size: 0.85rem; font-family: var(--font-sans); color: var(--col-gold-dark); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700;}
+
+    /* ===== DIAGRAM STYLING ===== */
+    .diagram-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 61, 62, 0.15);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      width: 100%;
+      margin-bottom: 0; /* Removed bottom margin inside grid */
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .diagram-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+    
+    .diagram-header { background: rgba(231, 242, 237, 0.4); padding: 15px 25px; border-bottom: 1px solid rgba(15, 61, 62, 0.1); display: flex; align-items: baseline; gap: 12px; }
+    .diagram-badge { font-size: 0.75rem; font-weight: 700; color: var(--col-gold-dark); text-transform: uppercase; letter-spacing: 0.15em; }
+    .diagram-title { font-family: var(--font-serif); font-weight: 600; font-size: 1.15rem; color: var(--col-teal-dark); margin: 0; }
+    
+    /* Increased padding to give the diagrams better vertical presence */
+    .diagram-content { padding: 40px 30px; background: white; display: flex; justify-content: center; align-items: center;}
+    .caption { padding: 15px 30px; font-size: 0.95rem; color: var(--col-text-muted); background: #fafafa; border-top: 1px solid #eee; text-align: left;}
+    
+    svg { width: 100%; height: auto; display: block; max-height: 400px;}
+    svg text { font-family: var(--font-sans) !important; pointer-events: none; }
+    
+    /* ===== RESPONSIVE COLLAPSE ===== */
+    @media (max-width: 1024px) { .editorial-section { gap: 3rem; } }
+    @media (max-width: 850px) {
+      article.editorial-wrapper { padding: 3rem 1.5rem; }
+      .editorial-section { grid-template-columns: 1fr; gap: 2.5rem; margin-bottom: 4rem; align-items: start;}
+      .editorial-section.reverse { grid-template-columns: 1fr; }
+      .editorial-section.reverse .editorial-text { order: 1; }
+      .editorial-section.reverse .editorial-diagram { order: 2; }
+      h1 { font-size: 2.4rem; } h2 { font-size: 1.8rem; }
+      .diagram-content { padding: 20px 15px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="mm-ribbon-bg">
+    <div class="mm-ribbon r1"></div>
+    <div class="mm-ribbon r2"></div>
+    <div class="mm-ribbon r3"></div>
+  </div>
+
+  <div class="mm-shell">
+    
+    <header class="mm-header">
+      <div class="mm-brand">Mayuri Methuku</div>
+      <nav class="mm-nav">
+        <a href="../index.html">Home</a>
+        <a href="../experience.html">Experience</a>
+        <a href="index.html" class="active">Projects</a>
+        <a href="../cv.html">CV</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <article class="editorial-wrapper">
+      
+      <header class="article-head">
+        <span class="kicker">Digital Innovation · EU HTA · Product Leadership</span>
+        <h1>Building HTA Compass™</h1>
+        <div class="subtitle">
+          Transforming fragmented workflows into a centralized, data-driven platform to navigate the complexities of the new EU HTA regulation.
+        </div>
+      </header>
+
+      <div class="centered-block">
+        <p class="dropcap">
+          The introduction of the new EU HTA regulation demands precision, strict adherence to timelines, and seamless cross-functional collaboration. For many biopharma companies, however, the preparation of Joint Clinical Assessment (JCA) dossiers is still managed through legacy approaches. Relying on isolated Excel sheets, PowerPoint decks, and static Gantt charts inevitably leads to fragmented workflows, creating critical risks to submission timelines.
+        </p>
+        <p>
+          To solve this operational bottleneck, I led the development and structuring of HTA Compass™. Designed as a comprehensive digital platform, it guides biopharma teams through JCA submission requirements, replacing disjointed legacy tools with a centralized, strategically aligned solution.
+        </p>
+      </div>
+
+      <div class="editorial-section">
+        <div class="editorial-text">
+          <h2>Unifying Cross-Functional Silos</h2>
+          <p>
+            A successful JCA submission is not the product of a single department; it requires the orchestration of market access, HEOR, regulatory, clinical, medical, and commercial teams. When these teams operate in silos, dossier preparation becomes inefficient and error-prone.
+          </p>
+          <p>
+            HTA Compass™ was architected specifically to facilitate seamless cross-functional collaboration. By centralizing workflows, the platform transforms raw data into actionable insights through robust dashboards, enabling stakeholders to make timely, data-driven decisions.
+          </p>
+          <div class="pullquote">
+            <p>“Legacy tools—spreadsheets and slide decks—cannot bear the weight of modern EU HTA regulations. Readiness requires centralized, dynamic collaboration.”</p>
+            <span>— The Operational Shift</span>
+          </div>
+        </div>
+        
+        <div class="editorial-diagram">
+          <figure class="diagram-card">
+            <div class="diagram-header">
+              <span class="diagram-badge">Diagram A</span>
+              <h3 class="diagram-title">The Workflow Transformation</h3>
+            </div>
+            <div class="diagram-content">
+              <svg viewBox="0 0 900 450">
+                <style>
+                  .node-box { fill: #FFFFFF; stroke: #ccc; stroke-width: 2; rx: 8; transition: all 0.3s; }
+                  .node-text { font-weight: 700; font-size: 16px; fill: #4A5553; text-anchor: middle; }
+                  .legacy-line { stroke: #B18132; stroke-width: 2; stroke-dasharray: 6; opacity: 0.6; }
+                  .compass-line { stroke: #0F3D3E; stroke-width: 3; animation: flowDash 3s linear infinite; stroke-dasharray: 8; }
+                  
+                  /* Added transform-origin to fix the hover jump glitch */
+                  .compass-hub { fill: #0F3D3E; rx: 12; transition: all 0.3s ease; transform-origin: center; transform-box: fill-box; cursor: default; }
+                  .compass-hub:hover { transform: scale(1.05); filter: drop-shadow(0 10px 15px rgba(0,0,0,0.15)); }
+                  
+                  @keyframes flowDash { to { stroke-dashoffset: -40; } }
+                </style>
+                
+                <text x="225" y="40" text-anchor="middle" font-weight="800" font-size="20" fill="#B18132">Legacy Approach</text>
+                <text x="225" y="65" text-anchor="middle" font-weight="500" font-size="14" fill="#777777">Fragmented &amp; Siloed</text>
+                
+                <rect x="15" y="90" width="420" height="340" rx="16" fill="#FFF8F1" stroke="#EAD5AE" stroke-width="1" />
+                
+                <line x1="100" y1="170" x2="350" y2="250" class="legacy-line"/>
+                <line x1="350" y1="170" x2="100" y2="350" class="legacy-line"/>
+                <line x1="225" y1="150" x2="225" y2="380" class="legacy-line"/>
+                <line x1="100" y1="250" x2="350" y2="350" class="legacy-line"/>
+                
+                <g transform="translate(40, 130)"><rect width="120" height="50" class="node-box"/><text x="60" y="30" class="node-text">HEOR (Excel)</text></g>
+                <g transform="translate(290, 130)"><rect width="120" height="50" class="node-box"/><text x="60" y="30" class="node-text">Clinical (PPT)</text></g>
+                <g transform="translate(40, 330)"><rect width="120" height="50" class="node-box"/><text x="60" y="30" class="node-text">Regulatory</text></g>
+                <g transform="translate(290, 330)"><rect width="120" height="50" class="node-box"/><text x="60" y="30" class="node-text">Market Access</text></g>
+
+                <text x="675" y="40" text-anchor="middle" font-weight="800" font-size="20" fill="#0F3D3E">HTA Compass™</text>
+                <text x="675" y="65" text-anchor="middle" font-weight="500" font-size="14" fill="#777777">Centralized &amp; Synchronized</text>
+                
+                <rect x="465" y="90" width="420" height="340" rx="16" fill="#E7F2ED" stroke="#0F3D3E" stroke-width="1" />
+                
+                <line x1="550" y1="160" x2="675" y2="260" class="compass-line"/>
+                <line x1="800" y1="160" x2="675" y2="260" class="compass-line"/>
+                <line x1="550" y1="360" x2="675" y2="260" class="compass-line"/>
+                <line x1="800" y1="360" x2="675" y2="260" class="compass-line"/>
+                
+                <g transform="translate(490, 130)"><rect width="120" height="50" class="node-box"/><text x="60" y="30" class="node-text">HEOR</text></g>
+                <g transform="translate(740, 130)"><rect width="120" height="50" class="node-box"/><text x="60" y="30" class="node-text">Clinical</text></g>
+                <g transform="translate(490, 330)"><rect width="120" height="50" class="node-box"/><text x="60" y="30" class="node-text">Regulatory</text></g>
+                <g transform="translate(740, 330)"><rect width="120" height="50" class="node-box"/><text x="60" y="30" class="node-text">Market Access</text></g>
+                
+                <g transform="translate(595, 220)" class="compass-hub">
+                  <rect width="160" height="80" class="compass-hub"/>
+                  <text x="80" y="38" text-anchor="middle" font-weight="800" font-size="18" fill="#FFFFFF">Single Source</text>
+                  <text x="80" y="60" text-anchor="middle" font-weight="600" font-size="14" fill="#E7F2ED">of Truth</text>
+                </g>
+              </svg>
+            </div>
+            <div class="caption">
+              <strong>Interactive:</strong> Replacing isolated, risk-prone tools with a centralized digital hub orchestrates a streamlined submission strategy.
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <div class="editorial-section reverse">
+        <div class="editorial-text">
+          <h2>A Platform Built for Adaptability</h2>
+          <p>
+            A key philosophy behind HTA Compass™ is that regulatory readiness is not one-size-fits-all. The platform was designed to be highly scalable, supporting companies at every stage of dossier submission maturity—from emerging biotechs to large, established enterprise pharma.
+          </p>
+          <p>
+            Furthermore, it offers deep customization. With modular features, the platform is adaptable across all therapy areas, providing tailored recommendations that meet specific needs, whether for oncology, rare diseases, or primary care.
+          </p>
+        </div>
+        
+        <div class="editorial-diagram">
+          <figure class="diagram-card">
+            <div class="diagram-header">
+              <span class="diagram-badge">Diagram B</span>
+              <h3 class="diagram-title">The Four Pillars of Value</h3>
+            </div>
+            
+            <div class="diagram-content" style="padding: 1.5rem;">
+              <style>
+                .pillars-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; width: 100%; }
+                .p-cell {
+                  border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: flex-start;
+                  text-align: left; cursor: default; min-height: 160px; border: 1px solid #DDE7E1;
+                  transition: transform 0.3s ease, box-shadow 0.3s;
+                }
+                .p-cell:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); z-index: 2; }
+                .p-icon { width: 36px; height: 36px; margin-bottom: 12px; }
+                .p-title { font-size: 1.2rem; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+                .p-desc { font-size: 0.95rem; color: #4A5553; line-height: 1.4; margin: 0; }
+                
+                .pc-1 { background: #E7F2ED; border-color: #0F3D3E; }
+                .pc-1 .p-title { color: #0F3D3E; }
+                .pc-2 { background: #FFF8F1; border-color: #B18132; }
+                .pc-2 .p-title { color: #B18132; }
+                .pc-3 { background: #1C3835; border-color: #1C3835; }
+                .pc-3 .p-title, .pc-3 .p-desc { color: #FFFFFF; }
+                .pc-4 { background: #F5F7F6; }
+                .pc-4 .p-title { color: #1F2726; }
+
+                @media (max-width: 600px) {
+                  .pillars-2x2 { grid-template-columns: 1fr; }
+                  .p-cell { min-height: auto; padding: 1.2rem; }
+                }
+              </style>
+
+              <div class="pillars-2x2">
+                <div class="p-cell pc-1">
+                  <svg class="p-icon" viewBox="0 0 32 32" fill="none" stroke="#0F3D3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                  <div class="p-title">Strategic Alignment &amp; Compliance</div>
+                  <div class="p-desc">Ensure timely, structured submissions to meet strict EU HTA regulatory deadlines.</div>
+                </div>
+                <div class="p-cell pc-2">
+                  <svg class="p-icon" viewBox="0 0 32 32" fill="none" stroke="#B18132" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="16" cy="16" r="10" />
+                    <polyline points="16 10 16 16 20 20" />
+                  </svg>
+                  <div class="p-title">Enhance Operational Efficiency</div>
+                  <div class="p-desc">Unite isolated cross-functional teams to streamline evidence generation workflows.</div>
+                </div>
+                <div class="p-cell pc-3">
+                  <svg class="p-icon" viewBox="0 0 32 32" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="24" height="24" rx="2" ry="2" />
+                    <line x1="4" y1="12" x2="28" y2="12" />
+                    <line x1="12" y1="4" x2="12" y2="28" />
+                  </svg>
+                  <div class="p-title">Data-Driven Decision Making</div>
+                  <div class="p-desc">Robust dashboards provide holistic insights into submission readiness and execution.</div>
+                </div>
+                <div class="p-cell pc-4">
+                  <svg class="p-icon" viewBox="0 0 32 32" fill="none" stroke="#1F2726" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                    <polyline points="2 17 12 22 22 17" />
+                    <polyline points="2 12 12 17 22 12" />
+                  </svg>
+                  <div class="p-title">Customization &amp; Scalability</div>
+                  <div class="p-desc">Modular features adapt to varying therapy areas and dossier submission maturities.</div>
+                </div>
+              </div>
+            </div>
+            <div class="caption">
+              <strong>Design Philosophy:</strong> The core value propositions that transform manual compliance into a strategic, scalable advantage.
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <div class="editorial-section">
+        <div class="editorial-text">
+          <h2>Innovation and Predictive Analytics</h2>
+          <p>
+            To handle the stringent demands of JCA submissions, the platform relies on a highly secure, scalable, and lightning-fast technological infrastructure. 
+          </p>
+          <p>
+            Beyond mere workflow management, HTA Compass™ is built with a forward-looking design. The roadmap includes leveraging predictive analytics to forecast potential challenges in HTA approvals, addressing gaps proactively. Ultimately, it aims to utilize AI-powered recommendations—based on historical HTA feedback—to continuously enhance dossier quality and relevance.
+          </p>
+          <div class="pullquote">
+            <p>“HTA Compass is more than a tool—it’s your guiding compass for navigating regulatory compliance and steering towards faster patient access.”</p>
+            <span>— Product Vision</span>
+          </div>
+        </div>
+        <div class="editorial-diagram">
+          <figure class="diagram-card">
+            <div class="diagram-header">
+              <span class="diagram-badge">Diagram C</span>
+              <h3 class="diagram-title">The Innovation Engine</h3>
+            </div>
+            <div class="diagram-content">
+              <svg viewBox="100 0 700 420" class="stack-svg">
+                <style>
+                  .layer-iso { opacity: 0; animation: dropIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; cursor: default; transition: transform 0.3s ease; transform-origin: center; transform-box: fill-box;}
+                  .i3 { animation-delay: 0.1s; } .i2 { animation-delay: 0.3s; } .i1 { animation-delay: 0.5s; }
+                  @keyframes dropIn { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+                  .layer-iso:hover { transform: scale(1.03); }
+                  
+                  .txt-dark { fill: #0F3D3E; }
+                  .txt-gold { fill: #B18132; }
+                  .txt-white { fill: #FFFFFF; }
+                </style>
+                
+                <text x="450" y="40" text-anchor="middle" font-weight="800" font-size="20" class="txt-dark">The Technical Stack</text>
+                
+                <g class="layer-iso i1">
+                  <rect x="225" y="80" width="450" height="85" rx="10" fill="#FFF8F1" stroke="#B18132" stroke-width="2" />
+                  <text x="450" y="120" text-anchor="middle" font-weight="800" font-size="18" class="txt-gold">Future-Proof Innovation</text>
+                  <text x="450" y="145" text-anchor="middle" font-weight="600" font-size="14" class="txt-gold">Predictive Analytics &amp; AI-Powered Insights</text>
+                </g>
+
+                <line x1="450" y1="165" x2="450" y2="195" stroke="#ccc" stroke-width="3" stroke-dasharray="6,4" />
+
+                <g class="layer-iso i2">
+                  <rect x="200" y="195" width="500" height="85" rx="10" fill="#E7F2ED" stroke="#0F3D3E" stroke-width="2" />
+                  <text x="450" y="235" text-anchor="middle" font-weight="800" font-size="18" class="txt-dark">Seamless User Experience</text>
+                  <text x="450" y="260" text-anchor="middle" font-weight="600" font-size="14" class="txt-dark">React UI &amp; Robust Dashboards</text>
+                </g>
+
+                <line x1="450" y1="280" x2="450" y2="310" stroke="#ccc" stroke-width="3" stroke-dasharray="6,4" />
+
+                <g class="layer-iso i3">
+                  <rect x="175" y="310" width="550" height="85" rx="10" fill="#0F3D3E" />
+                  <text x="450" y="350" text-anchor="middle" font-weight="800" font-size="18" class="txt-white">Scalable &amp; Secure Infrastructure</text>
+                  <text x="450" y="375" text-anchor="middle" font-weight="600" font-size="14" fill="#E7F2ED">AWS Hosted • MongoDB Atlas • S3 Data Lake</text>
+                </g>
+              </svg>
+            </div>
+            <div class="caption">
+              <strong>Caption:</strong> Built on a secure foundation, designed for a fast user experience, and roadmap-ready for AI integration.
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <div class="centered-block" style="margin-top: 2rem;">
+        <h2>Accelerating Patient Impact</h2>
+        <p>
+          Ultimately, optimizing the operational mechanics of JCA submissions serves a much larger business and societal goal. By streamlining compliance, reducing submission delays, and planning strategically, HTA Compass™ enables earlier market entry across the EU. It is a strategic asset designed to shorten the timeline for patients to benefit from innovative, life-saving therapies.
+        </p>
+      </div>
+
+    </article>
+  </div>
+
+</body>
+</html>

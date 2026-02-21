@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience & Capabilities | Mayuri Methuku</title>
+  <meta name="description" content="Professional experience in Market Access, HEOR, and Healthcare Operations." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== THEME VARIABLES ===== */
+    :root {
+      --font-serif: "Playfair Display", serif;
+      --font-sans: "Source Sans 3", sans-serif;
+
+      --col-teal-dark: #0F3D3E;
+      --col-teal-med: #134740;
+      --col-gold: #D7A75F;
+      --col-gold-dark: #B18132;
+      --col-text-main: #1F2726;
+      --col-text-muted: #4A5553;
+      
+      --shadow-soft: 0 14px 30px rgba(0, 0, 0, 0.08);
+      --radius-card: 16px;
+    }
+
+    /* ===== BASE SETTINGS ===== */
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    
+    body {
+      font-family: var(--font-sans);
+      color: var(--col-text-main);
+      line-height: 1.7;
+      font-size: 17px;
+      background: linear-gradient(120deg, #f3faf6 0%, #fff6ec 30%, #e2efe9 65%, #f6f1eb 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 38s ease-in-out infinite;
+    }
+
+    @keyframes gradientShift { 
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    a { text-decoration: none; color: inherit; transition: color 0.2s; }
+    a:hover { color: var(--col-teal-med); }
+
+    /* ===== AURORA RIBBON BG ===== */
+    .mm-ribbon-bg { position: fixed; inset: -20%; pointer-events: none; z-index: -3; overflow: hidden; }
+    .mm-ribbon {
+      position: absolute; height: 140vh; width: 0; top: -22vh; right: -35vw;
+      transform: rotate(12deg); transform-origin: top right; opacity: 0.55;
+      box-shadow: -120px 0 80px 40px rgba(255, 255, 255, 0.9), -50px 0 55px 28px rgba(23, 110, 104, 0.70), 0 0 55px 28px rgba(210, 162, 90, 0.65), 60px 0 55px 28px rgba(7, 34, 32, 0.72), 135px 0 80px 40px rgba(255, 255, 255, 0.85);
+      animation: mmRibbonSlide linear infinite;
+    }
+    @keyframes mmRibbonSlide { from { right: -40vw; } to { right: 125vw; } }
+    .r1 { animation-duration: 48s; animation-delay: -0s; }
+    .r2 { animation-duration: 52s; animation-delay: -5s; }
+    .r3 { animation-duration: 44s; animation-delay: -10s; }
+
+    /* ===== MAIN LAYOUT CONTAINER ===== */
+    .mm-shell { max-width: 1400px; margin: 0 auto; padding: 1.4rem 2rem 5rem; }
+
+    /* ===== HEADER ===== */
+    .mm-header { display: flex; align-items: center; justify-content: space-between; padding-top: 0.3rem; padding-bottom: 2rem; }
+    .mm-brand { font-family: var(--font-serif); font-size: 1.2rem; letter-spacing: 0.16em; text-transform: uppercase; color: #0b2e30; }
+    .mm-nav { display: flex; flex-wrap: wrap; gap: 0.7rem; font-size: 0.88rem; }
+    .mm-nav a { padding: 0.35rem 0.85rem; border-radius: 999px; color: #435452; font-weight: 500;}
+    .mm-nav a:hover { background: rgba(15, 61, 62, 0.08); color: #0b2e30; }
+    .mm-nav a.active { background: rgba(15, 61, 62, 0.12); color: #0b2e30; box-shadow: 0 6px 14px rgba(0,0,0,0.12); font-weight: 600;}
+
+    /* ===== EDITORIAL LAYOUT ===== */
+    article.editorial-wrapper {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4rem 3rem;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+      backdrop-filter: blur(10px);
+    }
+
+    header.article-head {
+      max-width: 850px;
+      margin: 0 auto 3rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(15, 61, 62, 0.1);
+      padding-bottom: 2.5rem;
+    }
+    
+    .centered-block { max-width: 850px; margin: 0 auto 5rem; }
+
+    /* ===== BUTTONS ===== */
+    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
+    .btn { 
+      display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 2rem; 
+      border-radius: 50px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: all 0.2s; 
+    }
+    .btn-primary { background: var(--col-teal-dark); color: #fff; box-shadow: 0 4px 15px rgba(15,61,62,0.3); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,61,62,0.4); color: #fff; }
+    .btn-secondary { background: transparent; color: var(--col-teal-dark); border: 2px solid var(--col-teal-dark); }
+    .btn-secondary:hover { background: rgba(15,61,62,0.05); transform: translateY(-2px); }
+    .btn-linkedin { background: #0077B5; color: #fff; box-shadow: 0 4px 15px rgba(0,119,181,0.3); border: 2px solid #0077B5; }
+    .btn-linkedin:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,119,181,0.4); color: #fff; }
+
+    /* ===== TYPOGRAPHY ===== */
+    .kicker { font-size: 0.85rem; font-weight: 700; color: var(--col-gold-dark); letter-spacing: 0.2em; text-transform: uppercase; display: block; margin-bottom: 0.8rem; }
+    h1 { font-family: var(--font-serif); font-size: 2.8rem; line-height: 1.15; color: var(--col-teal-dark); margin: 0 0 1rem; }
+    .subtitle { font-size: 1.2rem; color: var(--col-text-muted); font-weight: 400; line-height: 1.6; }
+    h2 { font-family: var(--font-serif); color: var(--col-teal-dark); font-size: 2rem; margin-top: 0; margin-bottom: 1.2rem; line-height: 1.2;}
+    p { margin-bottom: 1.5rem; text-align: justify; hyphens: auto; font-size: 1.05rem; color: rgba(16, 44, 43, 0.92);}
+
+    /* Elegant Pull Quotes */
+    .pullquote { margin: 2.5rem 0; padding: 2.5rem; background: linear-gradient(135deg, rgba(231, 242, 237, 0.6), rgba(255, 248, 241, 0.6)); border-left: 4px solid var(--col-gold-dark); border-radius: 8px; }
+    .pullquote p { font-family: var(--font-serif); font-size: 1.5rem; font-style: italic; color: var(--col-teal-dark); margin: 0; text-align: center; line-height: 1.5; }
+
+    /* ===== INTERACTIVE TIMELINE ===== */
+    .timeline-container {
+      position: relative; max-width: 850px; margin: 4rem auto; padding-left: 2rem;
+    }
+    .timeline-container::before {
+      content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 4px;
+      background: linear-gradient(to bottom, var(--col-gold-dark), var(--col-teal-dark));
+      border-radius: 4px;
+    }
+    .timeline-item {
+      position: relative; margin-bottom: 3.5rem; padding-left: 2.5rem;
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+    
+    .timeline-dot {
+      position: absolute; left: -2.35rem; top: 0.4rem; width: 20px; height: 20px;
+      border-radius: 50%; background: #fff; border: 4px solid var(--col-teal-dark);
+      transition: all 0.3s ease; z-index: 2;
+    }
+    .timeline-item:hover .timeline-dot { background: var(--col-gold-dark); border-color: #fff; transform: scale(1.3); box-shadow: 0 0 15px rgba(177, 129, 50, 0.5); }
+    
+    .timeline-content {
+      background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(15, 61, 62, 0.1);
+      border-radius: 16px; padding: 2rem; box-shadow: var(--shadow-soft);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .timeline-item:hover .timeline-content { transform: translateX(5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+    
+    .t-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;}
+    .t-role { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--col-teal-dark); margin: 0; }
+    .t-org { font-size: 1rem; font-weight: 600; color: var(--col-gold-dark); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.2rem;}
+    .t-meta { font-size: 0.9rem; font-weight: 600; color: var(--col-text-muted); background: #E7F2ED; padding: 0.3rem 0.8rem; border-radius: 20px; }
+    .t-desc { font-size: 1rem; color: #4A5553; line-height: 1.6; margin-bottom: 1rem; }
+    .t-bullets { padding-left: 1.2rem; margin: 0; font-size: 0.95rem; color: #1F2726; }
+    .t-bullets li { margin-bottom: 0.6rem; }
+
+    /* ===== COMPETENCY MATRIX ===== */
+    .matrix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+    .matrix-cell {
+      background: #ffffff; border: 1px solid rgba(15, 61, 62, 0.15); border-radius: 16px; padding: 2rem;
+      box-shadow: var(--shadow-soft); transition: transform 0.3s ease;
+    }
+    .matrix-cell:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); border-color: var(--col-teal-med);}
+    .m-icon { width: 40px; height: 40px; margin-bottom: 1rem; stroke: var(--col-gold-dark); }
+    .m-title { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700; color: var(--col-teal-dark); margin-bottom: 0.8rem; line-height: 1.2;}
+    .m-desc { font-size: 0.95rem; color: #4A5553; line-height: 1.5; margin: 0; }
+
+    /* ===== EDUCATION CARD ===== */
+    .edu-card {
+      background: linear-gradient(135deg, #0F3D3E, #134740); color: #fff;
+      border-radius: 16px; padding: 2.5rem; margin-top: 5rem; box-shadow: var(--shadow-soft);
+    }
+    .edu-card h2 { color: var(--col-gold); margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem;}
+    .edu-item { margin-bottom: 2rem; }
+    .edu-item:last-child { margin-bottom: 0; }
+    .edu-degree { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .edu-school { font-size: 1rem; color: #E7F2ED; font-weight: 600; margin-bottom: 0.5rem; }
+    .edu-details { font-size: 0.95rem; color: rgba(255,255,255,0.8); line-height: 1.5; margin: 0;}
+
+    /* ===== RESPONSIVE COLLAPSE ===== */
+    @media (max-width: 850px) {
+      article.editorial-wrapper { padding: 3rem 1.5rem; }
+      h1 { font-size: 2.4rem; } 
+      .timeline-container { padding-left: 1.5rem; }
+      .timeline-dot { left: -1.9rem; }
+      .timeline-content { padding: 1.5rem; }
+      .matrix-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .btn-row { flex-direction: column; }
+      .btn { width: 100%; box-sizing: border-box; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="mm-ribbon-bg">
+    <div class="mm-ribbon r1"></div>
+    <div class="mm-ribbon r2"></div>
+    <div class="mm-ribbon r3"></div>
+  </div>
+
+  <div class="mm-shell">
+    
+    <header class="mm-header">
+      <div class="mm-brand">Mayuri Methuku</div>
+      <nav class="mm-nav">
+        <a href="../index.html">Home</a>
+        <a href="index.html" class="active">Experience</a>
+        <a href="../projects/index.html">Projects</a>
+        <a href="../cv.html">CV</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <article class="editorial-wrapper">
+      
+      <header class="article-head">
+        <span class="kicker">Career Journey · Market Access · HEOR</span>
+        <h1>Professional Experience</h1>
+        <div class="subtitle">
+          Translating complex health economic evidence into strategic pricing, reimbursement, and market access solutions across the U.S. and Europe.
+        </div>
+        
+        <div class="btn-row">
+          <a href="/assets/Mayuri_Methuku_Resume_2025.pdf" target="_blank" class="btn btn-primary" download>Download Resume (PDF)</a>
+          
+          <a href="/assets/Mayuri_Methuku_Career_Portfolio.pdf" target="_blank" class="btn btn-secondary" download>Download Portfolio (PDF)</a>
+          
+          <a href="https://www.linkedin.com/in/mayuri-methuku-market-access/" target="_blank" class="btn btn-linkedin">Connect on LinkedIn</a>
+        </div>
+      </header>
+
+      <div class="centered-block">
+        <div class="pullquote">
+          <p>“My goal is to bridge technical evidence generation with strategic market access design, ensuring that robust economic modeling and policy insights directly inform payer decision-making.”</p>
+        </div>
+      </div>
+
+      <div class="centered-block">
+        <h2 style="text-align: center; margin-bottom: 3rem;">Career Trajectory</h2>
+        
+        <div class="timeline-container">
+          
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="t-header">
+                <div>
+                  <div class="t-org">Tak BioSuisse</div>
+                  <h3 class="t-role">Program Lead</h3>
+                </div>
+                <span class="t-meta">Zug, Switzerland</span>
+              </div>
+              <p class="t-desc">
+                Led cross-functional teams to translate strategic objectives into structured, market-ready access tools. Directed the ideation, design, and delivery of digital evidence strategy platforms for emerging and mid-size biopharma clients.
+              </p>
+              <ul class="t-bullets">
+                <li>Co-founded and structured the <strong>HTA Compass™</strong> initiative, managing a 10+ expert team across health economics, policy, and software development.</li>
+                <li>Conducted a comprehensive 30-market landscape analysis covering EU JCA pilot guidance and national payer evidence hierarchies (NICE, HAS, G-BA).</li>
+                <li>Engineered an evidence ontology linking clinical endpoints, comparators, and methodologies, ensuring seamless platform validation with pilot clients across oncology and neurology portfolios.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="t-header">
+                <div>
+                  <div class="t-org">Aesara Europe GMBH</div>
+                  <h3 class="t-role">Market Access & Reimbursement Consultant</h3>
+                </div>
+                <span class="t-meta">Zug, Switzerland</span>
+              </div>
+              <p class="t-desc">
+                Synthesized complex HEOR data into actionable payer communication strategies. Focused on qualitative and quantitative analysis to support early-stage and peri-launch assets across European markets.
+              </p>
+              <ul class="t-bullets">
+                <li>Co-authored Global Value Dossiers (GVDs) and directed targeted literature reviews to unearth clinical and economic value drivers.</li>
+                <li>Authored strategic playbooks for EU JCA readiness and developed pricing models utilizing advanced Excel (INDEX-MATCH, XLOOKUP, scenario analysis).</li>
+                <li>Co-authored and presented an ISPOR Europe research abstract analyzing the cost-effectiveness of introducing biosimilars earlier in rheumatology treatment pathways.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="t-header">
+                <div>
+                  <div class="t-org">Institute of Neurosciences</div>
+                  <h3 class="t-role">Healthcare Administrator (Clinical Ops)</h3>
+                </div>
+                <span class="t-meta">Kolkata, India</span>
+              </div>
+              <p class="t-desc">
+                Managed critical provider-level operational workflows, ensuring seamless patient processing and optimizing the revenue cycle management.
+              </p>
+              <ul class="t-bullets">
+                <li>Coordinated directly with Third-Party Administrators (TPAs) and state health schemes to manage patient insurance claims and prior authorizations.</li>
+                <li>Streamlined billing workflows and digital health records, identifying and significantly reducing revenue cycle discrepancies.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="t-header">
+                <div>
+                  <div class="t-org">Medica Superspeciality Hospital</div>
+                  <h3 class="t-role">Intern - HR & Onboarding</h3>
+                </div>
+                <span class="t-meta">Kolkata, India</span>
+              </div>
+              <p class="t-desc">
+                Supported foundational administrative functions, specializing in staff integration and operational compliance within a large-scale clinical environment.
+              </p>
+              <ul class="t-bullets">
+                <li>Conducted onboarding and compliance tracking for over 100 new clinical and administrative staff members.</li>
+                <li>Supported internal hospital audits by standardizing HR documentation and tracking metrics.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="centered-block">
+        <h2 style="text-align: center; margin-top: 5rem;">Areas of Expertise</h2>
+        
+        <div class="matrix-grid">
+          
+          <div class="matrix-cell">
+            <svg class="m-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+            <h4 class="m-title">Market Access & Reimbursement</h4>
+            <p class="m-desc">Expertise in establishing EU5 and U.S. pricing corridors, rebate modeling, and navigating complex GPO/PBM contracting dynamics.</p>
+          </div>
+
+          <div class="matrix-cell">
+            <svg class="m-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <h4 class="m-title">HEOR & RWE Integration</h4>
+            <p class="m-desc">Proficient in translating cost-effectiveness reports, budget impact models, and real-world data into compelling, actionable payer value propositions.</p>
+          </div>
+
+          <div class="matrix-cell">
+            <svg class="m-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <h4 class="m-title">Quantitative Modeling</h4>
+            <p class="m-desc">Advanced analytical capabilities utilizing Excel for robust financial forecasting, complex scenario planning, and data-driven sensitivity analysis.</p>
+          </div>
+
+          <div class="matrix-cell">
+            <svg class="m-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path>
+            </svg>
+            <h4 class="m-title">HTA Strategy & Policy</h4>
+            <p class="m-desc">Deep understanding of the evolving EU JCA landscape, early scientific advice frameworks, and strategic evidence alignment for bodies like NICE, HAS, and G-BA.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="centered-block">
+        <div class="edu-card">
+          <h2>Academic Foundation</h2>
+          
+          <div class="edu-item">
+            <div class="edu-degree">Master of Health Sciences – Health Economics & Policy</div>
+            <div class="edu-school">University of Lucerne, Switzerland (2022 – 2025)</div>
+            <p class="edu-details">
+              <strong>Focus:</strong> Health Economics, Project Management, Global Health Policy, and Research Communication.<br>
+              <strong>Thesis:</strong> <em>Bridging the Evidence Gap: Integrating Real-World Evidence into Early HTA Dialogues to Reduce Pre-Reimbursement Uncertainties</em>.
+            </p>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-degree">Bachelor of Hospital Management</div>
+            <div class="edu-school">Institute of Management Studies, India (2018 – 2021)</div>
+            <p class="edu-details">
+              <strong>Focus:</strong> Healthcare Management, Organizational Operations, HR, Clinical Administration, Policy & Compliance.<br>
+              <strong>Distinction:</strong> CGPA: 9.2.
+            </p>
+          </div>
+          
+        </div>
+      </div>
+
+    </article>F
+  </div>
+
+</body>
+</html>
